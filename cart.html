@@ -51,15 +51,16 @@
           <h3 style="font-size:15px;font-weight:700;">รายการสินค้า</h3>
           <span style="font-size:13px;color:var(--text-muted);">จำนวน: <span class="snipcart-items-count">0</span> รายการ</span>
         </div>
-        <!-- Snipcart cart items will render below -->
-        <div style="padding:20px;">
-          <div class="snipcart-cart-summary" style="color:var(--text-primary);">
-            <!-- Snipcart injects items here when cart opens -->
-            <div id="cart-items-placeholder" style="text-align:center;padding:40px;">
-              <div style="font-size:40px;margin-bottom:12px;">🛒</div>
-              <p style="color:var(--text-secondary);margin-bottom:16px;">คลิกปุ่ม <strong style="color:var(--accent-blue);">"เปิดตะกร้า"</strong> ด้านล่างเพื่อดูสินค้าในตะกร้า<br>หรือตะกร้ายังว่างอยู่</p>
-              <button class="btn btn-primary snipcart-checkout">เปิดตะกร้าสินค้า</button>
-            </div>
+        <div style="padding:20px;text-align:center;">
+          <div style="font-size:48px;margin-bottom:16px;">🛒</div>
+          <p style="color:var(--text-secondary);margin-bottom:8px;font-size:15px;">สินค้าในตะกร้าของคุณจะแสดงในหน้าต่าง Snipcart</p>
+          <p style="color:var(--text-muted);font-size:13px;margin-bottom:24px;">คลิกปุ่มด้านล่างเพื่อดูและจัดการตะกร้าสินค้า</p>
+          <button class="btn btn-primary btn-lg snipcart-checkout" style="margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            เปิดตะกร้าสินค้า
+          </button>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:8px;">
+            จำนวนสินค้าในตะกร้า: <strong class="snipcart-items-count" style="color:var(--accent-blue);">0</strong> รายการ
           </div>
         </div>
       </div>
@@ -140,26 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const hot = PRODUCTS.filter(p => p.badge === 'hot').slice(0, 4);
   document.getElementById('cart-recommended').innerHTML = hot.map(renderProductCard).join('');
   initWishlistBtns();
-
-  // เปิด Snipcart cart เมื่อพร้อม — มี timeout fallback ถ้าโหลดไม่สำเร็จ
-  let cartOpened = false;
-  document.addEventListener('snipcart.ready', () => {
-    cartOpened = true;
-    try { Snipcart.api.theme.cart.open(); } catch(e) {}
-  });
-  // ถ้า Snipcart ไม่ตอบสนองใน 4 วินาที → ซ่อน spinner แสดง fallback
-  setTimeout(() => {
-    if (!cartOpened) {
-      document.getElementById('cart-items-placeholder').innerHTML = `
-        <div style="text-align:center;padding:40px;">
-          <div style="font-size:40px;margin-bottom:12px;">🛒</div>
-          <p style="color:var(--text-secondary);margin-bottom:16px;">
-            คลิกปุ่มด้านล่างเพื่อดูสินค้าในตะกร้า
-          </p>
-          <button class="btn btn-primary snipcart-checkout">เปิดตะกร้าสินค้า</button>
-        </div>`;
-    }
-  }, 4000);
 });
 </script>
 <style>
