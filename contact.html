@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเรา — Thaiinfratech</title>
+  <meta name="description" content="ติดต่อ Thaiinfratech สอบถามสินค้า ขอใบเสนอราคา IT Infrastructure">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- HubSpot Forms -->
+  <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+  <style>
+    .contact-card { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:var(--transition); }
+    .contact-card:hover { border-color:var(--accent-blue);box-shadow:var(--shadow-glow-blue); }
+    .contact-icon { width:44px;height:44px;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;"><div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span></a>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;flex:1;">
+      <a href="index.html" class="nav-link">หน้าแรก</a>
+      <a href="products.html" class="nav-link">สินค้าทั้งหมด</a>
+      <a href="about.html" class="nav-link">เกี่ยวกับเรา</a>
+      <a href="contact.html" class="nav-link active">ติดต่อ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="search-toggle" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <a href="wishlist.html" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="wishlist-count" class="badge-count" style="display:none;">0</span></a>
+      <button class="nav-icon-btn snipcart-checkout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="cart-count" class="badge-count" style="display:none;">0</span></button>
+      <button id="mobile-menu-toggle" class="nav-icon-btn" style="display:none;"><span id="hamburger-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span></button>
+    </div>
+  </div>
+  <div id="search-panel" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container"><div style="position:relative;"><svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="search-input" class="input-dark" type="text" placeholder="ค้นหาสินค้า..." style="padding-left:40px;"></div></div></div>
+  <div id="mobile-menu" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container" style="display:flex;flex-direction:column;gap:2px;"><a href="index.html" class="nav-link">หน้าแรก</a><a href="products.html" class="nav-link">สินค้า</a><a href="about.html" class="nav-link">เกี่ยวกับเรา</a><a href="contact.html" class="nav-link">ติดต่อ</a></div></div>
+</nav>
+
+<!-- HERO -->
+<section style="background:linear-gradient(135deg,#0a0a0f,#0d1b2a);padding:60px 0;border-bottom:1px solid var(--border-color);">
+  <div class="container" style="text-align:center;">
+    <div style="font-size:13px;color:var(--text-muted);display:flex;gap:8px;align-items:center;justify-content:center;margin-bottom:14px;"><a href="index.html" style="color:var(--text-muted);">หน้าแรก</a><span>›</span><span style="color:var(--accent-blue);">ติดต่อเรา</span></div>
+    <h1 class="text-gradient" style="font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;margin-bottom:12px;">ติดต่อเรา</h1>
+    <p style="color:var(--text-secondary);font-size:16px;max-width:500px;margin:0 auto;">พร้อมให้คำปรึกษาและขอใบเสนอราคาฟรี ทีมผู้เชี่ยวชาญพร้อมตอบทุกคำถาม</p>
+  </div>
+</section>
+
+<!-- CONTACT CONTENT -->
+<div class="container" style="padding-top:48px;padding-bottom:60px;">
+  <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start;">
+
+    <!-- LEFT: Contact Info + Map -->
+    <div>
+      <div class="section-line"></div>
+      <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:24px;">ข้อมูลติดต่อ</h2>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:32px;">
+        <div class="contact-card">
+          <div class="contact-icon" style="background:rgba(0,212,255,0.1);">📍</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;font-size:15px;">ที่อยู่</div>
+            <div style="color:var(--text-secondary);font-size:14px;line-height:1.6;">89/1 ถนนรามคำแหง แขวงหัวหมาก<br>เขตบางกะปิ กรุงเทพฯ 10240</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:rgba(57,255,20,0.1);">📞</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;font-size:15px;">โทรศัพท์</div>
+            <div style="font-size:14px;"><a href="tel:026321234" style="color:var(--accent-blue);font-size:16px;font-weight:700;">02-632-1234</a></div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:4px;">วันจันทร์–ศุกร์ 08:30–17:30 น.</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:rgba(124,58,237,0.1);">✉️</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;font-size:15px;">อีเมล</div>
+            <div><a href="mailto:info@thaiinfratech.com" style="color:var(--accent-blue);font-size:14px;">info@thaiinfratech.com</a></div>
+            <div><a href="mailto:support@thaiinfratech.com" style="color:var(--text-secondary);font-size:13px;">support@thaiinfratech.com</a></div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-icon" style="background:rgba(245,158,11,0.1);">💬</div>
+          <div>
+            <div style="font-weight:700;margin-bottom:4px;font-size:15px;">Line Official</div>
+            <div style="color:var(--text-secondary);font-size:14px;">@thaiinfratech</div>
+            <div style="color:var(--text-muted);font-size:12px;margin-top:2px;">ตอบกลับเร็ว ทุกวัน 08:00–20:00 น.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map embed placeholder -->
+      <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-color);">
+        <div style="background:var(--bg-surface);padding:16px;border-bottom:1px solid var(--border-color);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px;">
+          <span style="color:var(--accent-blue);">📍</span> แผนที่สำนักงาน
+        </div>
+        <!-- REPLACE with actual Google Maps embed iframe -->
+        <div style="width:100%;height:240px;background:var(--bg-card);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--text-muted);font-size:13px;">
+          <span style="font-size:32px;">🗺️</span>
+          <p style="text-align:center;">วาง Google Maps embed iframe ตรงนี้<br><code style="font-size:11px;background:var(--bg-surface);padding:2px 6px;border-radius:4px;">&lt;iframe src="https://maps.google.com/..."&gt;&lt;/iframe&gt;</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: HubSpot Contact Form -->
+    <div>
+      <div class="section-line"></div>
+      <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:8px;">ส่งข้อความถึงเรา</h2>
+      <p style="color:var(--text-secondary);font-size:14px;margin-bottom:24px;">กรอกแบบฟอร์มด้านล่าง ทีมงานจะติดต่อกลับภายใน 1 วันทำการ</p>
+
+      <!-- HubSpot Form Embed -->
+      <!-- 
+        วิธีใช้:
+        1. เข้า HubSpot > Marketing > Forms > สร้าง Form
+        2. Copy embed code แล้วแทนที่ portalId และ formId ด้านล่าง
+      -->
+      <!--
+        ============================================================
+        วิธีเปิดใช้ HubSpot Form:
+        1. ไปที่ HubSpot → Marketing → Lead Capture → Forms
+        2. สร้าง Embedded form ชื่อ "Thaiinfratech - Contact Form"
+        3. แทนที่ค่า HUBSPOT_PORTAL_ID และ HUBSPOT_CONTACT_FORM_ID ด้านล่าง
+        4. ลบส่วน id="fallback-form" ออก (หรือคงไว้เป็น fallback ก็ได้)
+        ============================================================
+      -->
+
+      <!-- ── HubSpot Contact Form ── -->
+      <div id="hubspot-contact-form"
+           style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;min-height:60px;">
+      </div>
+
+      <!-- ── Fallback form (แสดงเมื่อ HubSpot ยังไม่ได้ตั้งค่า หรือโหลดไม่สำเร็จ) ── -->
+      <div id="fallback-form"
+           style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;margin-top:0;">
+        <p style="font-size:12px;color:var(--accent-orange,#ff6b35);background:rgba(255,107,53,0.08);border:1px solid rgba(255,107,53,0.25);border-radius:var(--radius-sm);padding:8px 12px;margin-bottom:16px;">
+          ⚠️ HubSpot Form ยังไม่ได้ตั้งค่า — กรอก <code>HUBSPOT_PORTAL_ID</code> และ <code>HUBSPOT_CONTACT_FORM_ID</code> ใน contact.html เพื่อเปิดใช้
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+          <div>
+            <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">ชื่อ <span style="color:var(--danger);">*</span></label>
+            <input type="text" class="input-dark" placeholder="ชื่อของคุณ">
+          </div>
+          <div>
+            <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">นามสกุล <span style="color:var(--danger);">*</span></label>
+            <input type="text" class="input-dark" placeholder="นามสกุล">
+          </div>
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">อีเมล <span style="color:var(--danger);">*</span></label>
+          <input type="email" class="input-dark" placeholder="email@company.com">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">เบอร์โทรศัพท์</label>
+          <input type="tel" class="input-dark" placeholder="0X-XXXX-XXXX">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">ชื่อบริษัท</label>
+          <input type="text" class="input-dark" placeholder="ชื่อองค์กรของคุณ">
+        </div>
+        <div style="margin-bottom:14px;">
+          <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">สินค้าที่สนใจ</label>
+          <select class="input-dark" style="cursor:pointer;">
+            <option value="">-- เลือกหมวดหมู่ --</option>
+            <option>Server</option>
+            <option>Network Switch</option>
+            <option>Router</option>
+            <option>Firewall</option>
+            <option>UPS</option>
+            <option>Storage / NAS</option>
+            <option>อื่นๆ</option>
+          </select>
+        </div>
+        <div style="margin-bottom:20px;">
+          <label style="font-size:13px;color:var(--text-secondary);display:block;margin-bottom:6px;">ข้อความ / รายละเอียด <span style="color:var(--danger);">*</span></label>
+          <textarea class="input-dark" rows="5" placeholder="อธิบายความต้องการของคุณ เช่น จำนวน, สเปค, งบประมาณ..."></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center;" onclick="submitForm()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          ส่งข้อความ
+        </button>
+      </div>
+
+      <!-- Working hours -->
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:20px;margin-top:16px;">
+        <h3 style="font-size:14px;font-weight:700;margin-bottom:12px;">เวลาทำการ</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text-secondary);">จันทร์–ศุกร์</span><span style="color:var(--accent-green);font-weight:600;">08:30–17:30</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text-secondary);">เสาร์</span><span style="color:var(--warning);font-weight:600;">09:00–13:00</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text-secondary);">อาทิตย์ / วันหยุด</span><span style="color:var(--danger);font-weight:600;">ปิด</span></div>
+          <div style="border-top:1px solid var(--border-color);padding-top:8px;display:flex;justify-content:space-between;font-size:13px;"><span style="color:var(--text-secondary);">Emergency Support</span><span style="color:var(--accent-blue);font-weight:600;">24/7</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px;">
+      <div><a href="index.html" style="font-size:16px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#39ff14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">THAIINFRATECH</a><p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB</p></div>
+      <div><h4 style="font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);">สินค้า</h4><div style="display:flex;flex-direction:column;gap:8px;"><a href="products.html?cat=server" style="color:var(--text-secondary);font-size:13px;">Server</a><a href="products.html?cat=switch" style="color:var(--text-secondary);font-size:13px;">Switch</a><a href="products.html?cat=firewall" style="color:var(--text-secondary);font-size:13px;">Firewall</a></div></div>
+      <div><h4 style="font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);">ติดต่อ</h4><div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary);"><div>📞 02-632-1234</div><div>✉️ info@thaiinfratech.com</div></div></div>
+    </div>
+    <div style="border-top:1px solid var(--border-color);padding-top:20px;color:var(--text-muted);font-size:12px;">© 2025 Thaiinfratech. สงวนลิขสิทธิ์ | อ้างอิงสินค้าจาก tecnomicsystem.com</div>
+  </div>
+</footer>
+
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY_HERE" data-currency="thb"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wishlist.js"></script>
+<script>
+// ══════════════════════════════════════════════════
+//  HubSpot Contact Form — ตั้งค่าตรงนี้
+//  1. ใส่ portalId  → ดูได้จาก URL ใน HubSpot: app.hubspot.com/contacts/[PORTAL_ID]/
+//  2. ใส่ formId   → HubSpot > Marketing > Forms > Actions > Embed code > copy formId
+//  3. เปลี่ยน region เป็น "eu1" ถ้า Data Center ของคุณอยู่ EU
+// ══════════════════════════════════════════════════
+const HS_PORTAL_ID       = '';   // ← ใส่ตรงนี้ เช่น '12345678'
+const HS_CONTACT_FORM_ID = '';   // ← ใส่ตรงนี้ เช่น 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+const HS_REGION          = 'na1'; // 'na1' (US) หรือ 'eu1' (EU)
+
+(function initHubSpotContactForm() {
+  if (!HS_PORTAL_ID || !HS_CONTACT_FORM_ID) {
+    // ยังไม่ตั้งค่า → แสดง fallback form แทน
+    return;
+  }
+
+  // ซ่อน fallback form
+  const fallback = document.getElementById('fallback-form');
+  if (fallback) fallback.style.display = 'none';
+
+  // รอ HubSpot library โหลดเสร็จแล้วค่อยสร้าง form
+  function createForm() {
+    if (typeof hbspt === 'undefined') {
+      setTimeout(createForm, 200);
+      return;
+    }
+    hbspt.forms.create({
+      region:   HS_REGION,
+      portalId: HS_PORTAL_ID,
+      formId:   HS_CONTACT_FORM_ID,
+      target:   '#hubspot-contact-form',
+      onFormSubmit: function() {
+        showToast('ส่งข้อความสำเร็จ! ทีมงานจะติดต่อกลับภายใน 1 วันทำการ 📧', 'success', 5000);
+      },
+      onFormReady: function() {
+        // form โหลดแล้ว — ซ่อน border placeholder
+        const wrap = document.getElementById('hubspot-contact-form');
+        if (wrap) wrap.style.border = 'none';
+      }
+    });
+  }
+  createForm();
+})();
+
+// Fallback form submit (ใช้เมื่อ HubSpot ยังไม่ตั้งค่า)
+function submitForm() {
+  showToast('ส่งข้อความสำเร็จ! ทีมงานจะติดต่อกลับภายใน 1 วันทำการ 📧', 'success', 5000);
+  document.querySelectorAll('#fallback-form input, #fallback-form textarea, #fallback-form select').forEach(el => el.value = '');
+}
+</script>
+<style>
+@media(max-width:900px){.desktop-nav{display:none!important;}#mobile-menu-toggle{display:flex!important;}}
+@media(max-width:768px){.container>div[style*="grid-template-columns:1fr 1.4fr"]{grid-template-columns:1fr!important;}}
+</style>
+</body>
+</html>

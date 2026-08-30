@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สินค้าทั้งหมด — Thaiinfratech</title>
+  <meta name="description" content="สินค้า IT Infrastructure ครบครัน Server, Network Switch, Router, Firewall, UPS, Storage แบรนด์ชั้นนำ">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    #mobile-filter-btn { display:none; }
+    @media(max-width:768px){
+      #mobile-filter-btn { display:flex; }
+      #sidebar { display:none; }
+      #sidebar.open { display:block; position:fixed; inset:0; z-index:800; overflow-y:auto; background:var(--bg-primary); padding:20px; }
+    }
+    .filter-section { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:20px; }
+    .filter-title { font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);margin-bottom:12px; }
+    .filter-item { display:flex;align-items:center;gap:8px;padding:5px 0;cursor:pointer; }
+    .filter-item input[type=checkbox] { accent-color:var(--accent-blue);width:14px;height:14px; }
+    .filter-item label { font-size:14px;color:var(--text-secondary);cursor:pointer;flex:1; }
+    .filter-item .count { font-size:11px;color:var(--text-muted);background:var(--bg-surface);padding:1px 6px;border-radius:999px; }
+    .range-slider { -webkit-appearance:none;width:100%;height:4px;background:var(--border-color);border-radius:2px;outline:none; }
+    .range-slider::-webkit-slider-thumb { -webkit-appearance:none;width:16px;height:16px;background:var(--accent-blue);border-radius:50%;cursor:pointer; }
+    .sort-select { background:var(--bg-surface);border:1.5px solid var(--border-color);color:var(--text-primary);padding:8px 12px;border-radius:var(--radius-md);font-size:14px;cursor:pointer;outline:none; }
+    .sort-select:focus { border-color:var(--accent-blue); }
+    .view-btn { width:34px;height:34px;background:var(--bg-surface);border:1.5px solid var(--border-color);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-muted);transition:var(--transition); }
+    .view-btn.active { border-color:var(--accent-blue);color:var(--accent-blue);background:rgba(0,212,255,0.08); }
+    .tag-chip { display:inline-flex;align-items:center;gap:4px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);color:var(--accent-blue);padding:3px 10px;border-radius:999px;font-size:12px; }
+    .tag-chip button { background:none;border:none;color:var(--accent-blue);cursor:pointer;font-size:14px;line-height:1;padding:0 2px; }
+    .list-view .products-grid { grid-template-columns:1fr!important; }
+    .list-view .product-card { display:flex;flex-direction:row; }
+    .list-view .product-card .product-img-wrap { width:180px;flex-shrink:0;aspect-ratio:unset;height:160px; }
+    .list-view .product-card .product-body { flex:1;display:flex;flex-direction:column;justify-content:center; }
+    .pagination-btn { width:36px;height:36px;background:var(--bg-surface);border:1.5px solid var(--border-color);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary);font-size:14px;font-weight:600;transition:var(--transition); }
+    .pagination-btn:hover,.pagination-btn.active { border-color:var(--accent-blue);color:var(--accent-blue);background:rgba(0,212,255,0.08); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span>
+    </a>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;flex:1;">
+      <a href="index.html" class="nav-link">หน้าแรก</a>
+      <a href="products.html" class="nav-link active">สินค้าทั้งหมด</a>
+      <a href="about.html" class="nav-link">เกี่ยวกับเรา</a>
+      <a href="contact.html" class="nav-link">ติดต่อ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="search-toggle" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <a href="wishlist.html" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="wishlist-count" class="badge-count" style="display:none;">0</span></a>
+      <button class="nav-icon-btn snipcart-checkout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="cart-count" class="badge-count" style="display:none;">0</span></button>
+      <button id="mobile-menu-toggle" class="nav-icon-btn" style="display:none;"><span id="hamburger-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span></button>
+    </div>
+  </div>
+  <div id="search-panel" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container"><div style="position:relative;"><svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="search-input" class="input-dark" type="text" placeholder="ค้นหาสินค้า..." style="padding-left:40px;"></div></div></div>
+  <div id="mobile-menu" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container" style="display:flex;flex-direction:column;gap:2px;"><a href="index.html" class="nav-link">หน้าแรก</a><a href="products.html" class="nav-link">สินค้าทั้งหมด</a><a href="about.html" class="nav-link">เกี่ยวกับเรา</a><a href="contact.html" class="nav-link">ติดต่อ</a></div></div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div style="background:var(--bg-secondary);border-bottom:1px solid var(--border-color);padding:24px 0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);margin-bottom:8px;">
+      <a href="index.html" style="color:var(--text-muted);">หน้าแรก</a>
+      <span>›</span>
+      <span style="color:var(--accent-blue);" id="breadcrumb-cat">สินค้าทั้งหมด</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+      <h1 style="font-size:1.6rem;font-weight:800;" id="page-title">สินค้าทั้งหมด</h1>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span style="color:var(--text-muted);font-size:14px;" id="result-count"></span>
+        <button id="mobile-filter-btn" class="btn btn-ghost btn-sm" onclick="document.getElementById('sidebar').classList.toggle('open')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+          ตัวกรอง
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="container" style="padding-top:32px;padding-bottom:60px;">
+  <div style="display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start;">
+
+    <!-- SIDEBAR FILTER -->
+    <aside id="sidebar" style="position:sticky;top:80px;">
+      <!-- Mobile close button -->
+      <div id="sidebar-close-row" style="display:none;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <span style="font-weight:700;font-size:15px;">ตัวกรองสินค้า</span>
+        <button onclick="document.getElementById('sidebar').classList.remove('open')" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:20px;line-height:1;">✕</button>
+      </div>
+      <!-- Category Filter -->
+      <div class="filter-section" style="margin-bottom:16px;">
+        <div class="filter-title">หมวดหมู่</div>
+        <div id="cat-filter-list"></div>
+      </div>
+      <!-- Brand Filter -->
+      <div class="filter-section" style="margin-bottom:16px;">
+        <div class="filter-title">แบรนด์</div>
+        <div id="brand-filter-list"></div>
+      </div>
+      <!-- Price Range -->
+      <div class="filter-section" style="margin-bottom:16px;">
+        <div class="filter-title">ช่วงราคา</div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--text-secondary);margin-bottom:8px;">
+          <span>฿0</span>
+          <span id="price-max-label">฿500,000</span>
+        </div>
+        <input type="range" id="price-range" class="range-slider" min="0" max="500000" step="5000" value="500000">
+        <div style="text-align:center;font-size:13px;color:var(--accent-blue);margin-top:6px;" id="price-range-display">ทั้งหมด</div>
+      </div>
+      <!-- Stock Filter -->
+      <div class="filter-section" style="margin-bottom:16px;">
+        <div class="filter-title">สถานะสต็อก</div>
+        <div class="filter-item">
+          <input type="checkbox" id="filter-instock" checked>
+          <label for="filter-instock">มีสินค้า</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="filter-outstock" checked>
+          <label for="filter-outstock">สินค้าหมด</label>
+        </div>
+      </div>
+      <!-- Clear Filters -->
+      <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="clearAllFilters()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.85"/></svg>
+        รีเซ็ต Filter ทั้งหมด
+      </button>
+    </aside>
+
+    <!-- PRODUCTS AREA -->
+    <div>
+      <!-- Toolbar -->
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+        <!-- Active Tags -->
+        <div id="active-tags" style="display:flex;flex-wrap:wrap;gap:6px;flex:1;"></div>
+        <!-- Sort -->
+        <select class="sort-select" id="sort-select" onchange="applyFilters()">
+          <option value="default">เรียงตาม: ค่าเริ่มต้น</option>
+          <option value="price-asc">ราคา: น้อย → มาก</option>
+          <option value="price-desc">ราคา: มาก → น้อย</option>
+          <option value="name-asc">ชื่อ: A → Z</option>
+          <option value="rating-desc">Rating: สูงสุด</option>
+          <option value="new">ใหม่ล่าสุด</option>
+        </select>
+        <!-- View Toggle -->
+        <div style="display:flex;gap:4px;">
+          <button class="view-btn active" id="grid-btn" onclick="setView('grid')" title="Grid View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button class="view-btn" id="list-btn" onclick="setView('list')" title="List View">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-container">
+        <div class="products-grid" id="products-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden" style="text-align:center;padding:80px 20px;">
+        <div style="font-size:48px;margin-bottom:16px;">🔍</div>
+        <h3 style="font-size:18px;margin-bottom:8px;">ไม่พบสินค้าที่ค้นหา</h3>
+        <p style="color:var(--text-secondary);margin-bottom:24px;">ลองปรับ Filter หรือค้นหาด้วยคำอื่น</p>
+        <button class="btn btn-outline" onclick="clearAllFilters()">ดูสินค้าทั้งหมด</button>
+      </div>
+
+      <!-- Pagination -->
+      <div id="pagination" style="display:flex;justify-content:center;gap:8px;margin-top:40px;flex-wrap:wrap;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;gap:40px;margin-bottom:32px;">
+      <div style="flex:2;min-width:200px;"><a href="index.html" style="font-size:16px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#39ff14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">THAIINFRATECH</a><p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB</p></div>
+      <div style="flex:1;min-width:140px;"><h4 style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--text-primary);text-transform:uppercase;letter-spacing:1px;">ลิงก์</h4><div style="display:flex;flex-direction:column;gap:8px;"><a href="products.html" style="color:var(--text-secondary);font-size:13px;">สินค้าทั้งหมด</a><a href="about.html" style="color:var(--text-secondary);font-size:13px;">เกี่ยวกับเรา</a><a href="contact.html" style="color:var(--text-secondary);font-size:13px;">ติดต่อ</a></div></div>
+    </div>
+    <div style="border-top:1px solid var(--border-color);padding-top:20px;color:var(--text-muted);font-size:12px;">© 2025 Thaiinfratech. สงวนลิขสิทธิ์ | อ้างอิงสินค้าจาก tecnomicsystem.com</div>
+  </div>
+</footer>
+
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY_HERE" data-currency="thb"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wishlist.js"></script>
+
+<script>
+const PER_PAGE = 12;
+let currentPage = 1;
+let currentView = 'grid';
+let filteredProducts = [...PRODUCTS];
+
+// Read URL params
+const urlParams = new URLSearchParams(window.location.search);
+let activeCats   = urlParams.get('cat') ? [urlParams.get('cat')] : [];
+let activeBrands = [];
+let maxPrice     = 500000;
+let showInStock  = true;
+let showOutStock = true;
+let searchQuery  = urlParams.get('q') || '';
+
+function buildFilterUI() {
+  // Categories
+  document.getElementById('cat-filter-list').innerHTML = CATEGORIES.map(cat => `
+    <div class="filter-item">
+      <input type="checkbox" id="cat-${cat.id}" ${activeCats.includes(cat.id)?'checked':''} onchange="toggleCat('${cat.id}')">
+      <label for="cat-${cat.id}">${cat.name}</label>
+      <span class="count">${cat.count}</span>
+    </div>`).join('');
+  // Brands
+  document.getElementById('brand-filter-list').innerHTML = BRANDS.map(brand => `
+    <div class="filter-item">
+      <input type="checkbox" id="brand-${brand}" ${activeBrands.includes(brand)?'checked':''} onchange="toggleBrand('${brand}')">
+      <label for="brand-${brand}">${brand}</label>
+      <span class="count">${PRODUCTS.filter(p=>p.brand===brand).length}</span>
+    </div>`).join('');
+  // Price
+  document.getElementById('price-range').addEventListener('input', function() {
+    maxPrice = parseInt(this.value);
+    document.getElementById('price-range-display').textContent = maxPrice >= 500000 ? 'ทั้งหมด' : '≤ ' + formatPrice(maxPrice);
+    document.getElementById('price-max-label').textContent = formatPrice(maxPrice);
+    applyFilters();
+  });
+  document.getElementById('filter-instock').addEventListener('change', () => { showInStock = document.getElementById('filter-instock').checked; applyFilters(); });
+  document.getElementById('filter-outstock').addEventListener('change', () => { showOutStock = document.getElementById('filter-outstock').checked; applyFilters(); });
+}
+
+function toggleCat(id) {
+  if (activeCats.includes(id)) activeCats = activeCats.filter(c => c !== id);
+  else activeCats.push(id);
+  applyFilters();
+}
+function toggleBrand(b) {
+  if (activeBrands.includes(b)) activeBrands = activeBrands.filter(x => x !== b);
+  else activeBrands.push(b);
+  applyFilters();
+}
+
+function applyFilters() {
+  let results = [...PRODUCTS];
+  if (activeCats.length)   results = results.filter(p => activeCats.includes(p.category));
+  if (activeBrands.length) results = results.filter(p => activeBrands.includes(p.brand));
+  results = results.filter(p => p.price <= maxPrice);
+  if (!showInStock)  results = results.filter(p => !p.inStock);
+  if (!showOutStock) results = results.filter(p => p.inStock);
+  if (searchQuery)   results = results.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.brand.toLowerCase().includes(searchQuery.toLowerCase()));
+
+  // Sort
+  const sort = document.getElementById('sort-select').value;
+  if (sort === 'price-asc')    results.sort((a,b) => a.price - b.price);
+  if (sort === 'price-desc')   results.sort((a,b) => b.price - a.price);
+  if (sort === 'name-asc')     results.sort((a,b) => a.name.localeCompare(b.name));
+  if (sort === 'rating-desc')  results.sort((a,b) => b.rating - a.rating);
+  if (sort === 'new')          results = results.filter(p => p.badge==='new').concat(results.filter(p => p.badge!=='new'));
+
+  filteredProducts = results;
+  currentPage = 1;
+  renderProducts();
+  renderActiveTags();
+  updatePageTitle();
+}
+
+function renderProducts() {
+  const start = (currentPage - 1) * PER_PAGE;
+  const page  = filteredProducts.slice(start, start + PER_PAGE);
+  const grid  = document.getElementById('products-grid');
+  const empty = document.getElementById('empty-state');
+  const pag   = document.getElementById('pagination');
+
+  document.getElementById('result-count').textContent = `แสดง ${filteredProducts.length} รายการ`;
+
+  if (filteredProducts.length === 0) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    pag.innerHTML = '';
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = page.map(renderProductCard).join('');
+  initWishlistBtns();
+
+  // Pagination
+  const totalPages = Math.ceil(filteredProducts.length / PER_PAGE);
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+  pag.innerHTML = Array.from({length: totalPages}, (_,i) => i+1).map(n =>
+    `<button class="pagination-btn${n===currentPage?' active':''}" onclick="goPage(${n})">${n}</button>`
+  ).join('');
+}
+
+function goPage(n) {
+  currentPage = n;
+  renderProducts();
+  window.scrollTo({ top: 200, behavior: 'smooth' });
+}
+
+function renderActiveTags() {
+  const tags = [];
+  activeCats.forEach(c => {
+    const cat = CATEGORIES.find(x=>x.id===c);
+    if (cat) tags.push(`<span class="tag-chip">${cat.name}<button onclick="removeCatTag('${c}')">×</button></span>`);
+  });
+  activeBrands.forEach(b => tags.push(`<span class="tag-chip">${b}<button onclick="removeBrandTag('${b}')">×</button></span>`));
+  if (searchQuery) tags.push(`<span class="tag-chip">ค้นหา: ${searchQuery}<button onclick="clearSearch()">×</button></span>`);
+  document.getElementById('active-tags').innerHTML = tags.join('');
+}
+
+function removeCatTag(id)   { activeCats = activeCats.filter(c=>c!==id); document.getElementById('cat-'+id).checked=false; applyFilters(); }
+function removeBrandTag(b)  { activeBrands = activeBrands.filter(x=>x!==b); document.getElementById('brand-'+b).checked=false; applyFilters(); }
+function clearSearch()      { searchQuery=''; applyFilters(); }
+function clearAllFilters()  { activeCats=[]; activeBrands=[]; maxPrice=500000; searchQuery=''; showInStock=true; showOutStock=true; document.getElementById('price-range').value=500000; document.getElementById('price-range-display').textContent='ทั้งหมด'; document.querySelectorAll('.filter-item input').forEach(el=>el.checked=true); applyFilters(); }
+
+function updatePageTitle() {
+  if (activeCats.length===1) {
+    const cat = CATEGORIES.find(c=>c.id===activeCats[0]);
+    if (cat) { document.getElementById('page-title').textContent=cat.name; document.getElementById('breadcrumb-cat').textContent=cat.name; return; }
+  }
+  document.getElementById('page-title').textContent = 'สินค้าทั้งหมด';
+  document.getElementById('breadcrumb-cat').textContent = 'สินค้าทั้งหมด';
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('grid-btn').classList.toggle('active', v==='grid');
+  document.getElementById('list-btn').classList.toggle('active', v==='list');
+  document.getElementById('products-container').classList.toggle('list-view', v==='list');
+  if (v==='list') {
+    document.getElementById('products-grid').style.gridTemplateColumns='1fr';
+  } else {
+    document.getElementById('products-grid').style.gridTemplateColumns='repeat(auto-fill,minmax(240px,1fr))';
+  }
+}
+
+// ---- Inline search box on product page ----
+const searchInput = document.getElementById('search-input');
+if (searchInput && searchQuery) searchInput.value = searchQuery;
+let searchDebounce;
+if (searchInput) {
+  searchInput.addEventListener('input', () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(() => {
+      searchQuery = searchInput.value.trim();
+      applyFilters();
+    }, 300);
+  });
+}
+
+buildFilterUI();
+applyFilters();
+</script>
+
+<style>
+@media (max-width:900px) { .desktop-nav{display:none!important;} #mobile-menu-toggle{display:flex!important;} }
+@media (max-width:768px) {
+  .container > div[style*="grid-template-columns:260px"] { grid-template-columns:1fr!important; }
+  #sidebar-close-row { display:flex !important; }
+}
+</style>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เกี่ยวกับเรา — Thaiinfratech</title>
+  <meta name="description" content="Thaiinfratech ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB ประสบการณ์กว่า 15 ปี">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .timeline-item { display:flex;gap:20px;padding-bottom:32px;position:relative; }
+    .timeline-item::before { content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:var(--border-color); }
+    .timeline-item:last-child::before { display:none; }
+    .timeline-dot { width:32px;height:32px;background:var(--accent-blue);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700;color:#000;z-index:1; }
+    .team-card { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition); }
+    .team-card:hover { border-color:var(--accent-blue);transform:translateY(-4px); }
+    .cert-badge { background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;"><div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span></a>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;flex:1;">
+      <a href="index.html" class="nav-link">หน้าแรก</a>
+      <a href="products.html" class="nav-link">สินค้าทั้งหมด</a>
+      <a href="about.html" class="nav-link active">เกี่ยวกับเรา</a>
+      <a href="contact.html" class="nav-link">ติดต่อ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="search-toggle" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <a href="wishlist.html" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="wishlist-count" class="badge-count" style="display:none;">0</span></a>
+      <button class="nav-icon-btn snipcart-checkout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="cart-count" class="badge-count" style="display:none;">0</span></button>
+      <button id="mobile-menu-toggle" class="nav-icon-btn" style="display:none;"><span id="hamburger-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span></button>
+    </div>
+  </div>
+  <div id="search-panel" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container"><div style="position:relative;"><svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="search-input" class="input-dark" type="text" placeholder="ค้นหาสินค้า..." style="padding-left:40px;"></div></div></div>
+  <div id="mobile-menu" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container" style="display:flex;flex-direction:column;gap:2px;"><a href="index.html" class="nav-link">หน้าแรก</a><a href="products.html" class="nav-link">สินค้า</a><a href="about.html" class="nav-link">เกี่ยวกับเรา</a><a href="contact.html" class="nav-link">ติดต่อ</a></div></div>
+</nav>
+
+<!-- HERO BANNER -->
+<section style="background:linear-gradient(135deg,#0a0a0f,#0d1b2a);padding:80px 0;border-bottom:1px solid var(--border-color);position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(0,212,255,0.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:1;text-align:center;">
+    <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);justify-content:center;margin-bottom:16px;">
+      <a href="index.html" style="color:var(--text-muted);">หน้าแรก</a><span>›</span><span style="color:var(--accent-blue);">เกี่ยวกับเรา</span>
+    </div>
+    <h1 class="text-gradient" style="font-size:clamp(2rem,5vw,3rem);font-weight:900;margin-bottom:16px;">เกี่ยวกับ Thaiinfratech</h1>
+    <p style="color:var(--text-secondary);font-size:16px;max-width:600px;margin:0 auto;">ผู้นำด้าน IT Infrastructure Solutions สำหรับองค์กรธุรกิจและ SMB<br>ด้วยประสบการณ์กว่า 15 ปี และทีม Engineer ที่มีความเชี่ยวชาญ</p>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section-pad">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:60px;">
+      <div class="card animate-on-scroll" style="padding:36px;">
+        <div style="width:48px;height:48px;background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.3);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;">🎯</div>
+        <h3 style="font-size:1.2rem;font-weight:700;color:var(--accent-blue);margin-bottom:12px;">วิสัยทัศน์</h3>
+        <p style="color:var(--text-secondary);line-height:1.7;">เป็นพันธมิตรด้าน IT Infrastructure ที่เชื่อถือได้ที่สุดสำหรับธุรกิจในประเทศไทย ด้วยการนำเสนอโซลูชันระดับโลกในราคาที่เหมาะสม</p>
+      </div>
+      <div class="card animate-on-scroll" style="padding:36px;">
+        <div style="width:48px;height:48px;background:rgba(57,255,20,0.1);border:1px solid rgba(57,255,20,0.3);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;">🚀</div>
+        <h3 style="font-size:1.2rem;font-weight:700;color:var(--accent-green);margin-bottom:12px;">พันธกิจ</h3>
+        <p style="color:var(--text-secondary);line-height:1.7;">ให้บริการครบวงจรตั้งแต่การให้คำปรึกษา จัดหาสินค้า ติดตั้ง Configure และ Support หลังการขาย เพื่อให้ระบบ IT ของลูกค้าทำงานได้อย่างมีประสิทธิภาพสูงสุด</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="background:linear-gradient(135deg,#0d1b2a,#0a0f1e);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:40px;margin-bottom:60px;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center;">
+        <div style="border-right:1px solid var(--border-color);padding:20px;">
+          <div class="stat-number" style="font-size:2.5rem;">15+</div>
+          <div style="color:var(--text-secondary);font-size:14px;margin-top:4px;">ปีประสบการณ์</div>
+        </div>
+        <div style="border-right:1px solid var(--border-color);padding:20px;">
+          <div class="stat-number" style="font-size:2.5rem;">1,200+</div>
+          <div style="color:var(--text-secondary);font-size:14px;margin-top:4px;">ลูกค้าองค์กร</div>
+        </div>
+        <div style="border-right:1px solid var(--border-color);padding:20px;">
+          <div class="stat-number" style="font-size:2.5rem;">50+</div>
+          <div style="color:var(--text-secondary);font-size:14px;margin-top:4px;">วิศวกรผู้เชี่ยวชาญ</div>
+        </div>
+        <div style="padding:20px;">
+          <div class="stat-number" style="font-size:2.5rem;">99.9%</div>
+          <div style="color:var(--text-secondary);font-size:14px;margin-top:4px;">Customer Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY TIMELINE -->
+<section class="section-pad" style="background:var(--bg-secondary);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-line"></div>
+    <h2 class="section-title">เส้นทางของเรา</h2>
+    <p class="section-subtitle">จากจุดเริ่มต้นเล็กๆ สู่ผู้นำ IT Infrastructure ระดับประเทศ</p>
+    <div style="max-width:680px;">
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-dot">10</div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-blue);font-weight:700;margin-bottom:4px;">2010</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">ก่อตั้งบริษัท</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">ก่อตั้ง Thaiinfratech ด้วยทีม 5 คน เริ่มต้นจัดหาอุปกรณ์ Network สำหรับ SMB</p>
+        </div>
+      </div>
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-dot">14</div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-blue);font-weight:700;margin-bottom:4px;">2014</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">Cisco Authorized Partner</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">ได้รับการรับรองเป็น Cisco Authorized Reseller ครั้งแรก และขยายสู่ธุรกิจ Enterprise</p>
+        </div>
+      </div>
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-dot">17</div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-blue);font-weight:700;margin-bottom:4px;">2017</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">ขยาย Partner Network</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">เพิ่ม Partnership กับ HPE, Dell EMC, Fortinet และ Synology ครบ IT Infrastructure</p>
+        </div>
+      </div>
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-dot">20</div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-blue);font-weight:700;margin-bottom:4px;">2020</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">ทีม 50+ คน</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">ขยายทีมสู่ 50+ คน เปิดศูนย์บริการใหม่ พร้อม NOC 24/7</p>
+        </div>
+      </div>
+      <div class="timeline-item animate-on-scroll">
+        <div class="timeline-dot">25</div>
+        <div>
+          <div style="font-size:12px;color:var(--accent-blue);font-weight:700;margin-bottom:4px;">2025</div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:6px;">เปิดตัวระบบ Online Store</h3>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.6;">เปิดตัว Thaiinfratech Online Store เพื่อให้บริการลูกค้าได้สะดวกรวดเร็วยิ่งขึ้น</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-line"></div>
+    <h2 class="section-title">ทีมผู้เชี่ยวชาญ</h2>
+    <p class="section-subtitle">วิศวกรและผู้เชี่ยวชาญด้าน IT Infrastructure ที่มีประสบการณ์สูง</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;">
+      <div class="team-card animate-on-scroll">
+        <div style="background:linear-gradient(135deg,#0d1b2a,#0a0f1e);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px;">👨‍💼</div>
+        <div style="padding:16px;">
+          <h4 style="font-weight:700;margin-bottom:4px;">สมชาย รักดี</h4>
+          <p style="font-size:12px;color:var(--accent-blue);font-weight:600;margin-bottom:6px;">CEO & Founder</p>
+          <p style="font-size:12px;color:var(--text-muted);">CCIE #12345 | ประสบการณ์ 20 ปี</p>
+        </div>
+      </div>
+      <div class="team-card animate-on-scroll">
+        <div style="background:linear-gradient(135deg,#0d1b2a,#0a0f1e);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px;">👩‍💻</div>
+        <div style="padding:16px;">
+          <h4 style="font-weight:700;margin-bottom:4px;">วิภา สุขใจ</h4>
+          <p style="font-size:12px;color:var(--accent-blue);font-weight:600;margin-bottom:6px;">Head of Engineering</p>
+          <p style="font-size:12px;color:var(--text-muted);">CCNP | HPE ASE | 15 ปี</p>
+        </div>
+      </div>
+      <div class="team-card animate-on-scroll">
+        <div style="background:linear-gradient(135deg,#0d1b2a,#0a0f1e);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px;">👨‍🔧</div>
+        <div style="padding:16px;">
+          <h4 style="font-weight:700;margin-bottom:4px;">อนันต์ ใจดี</h4>
+          <p style="font-size:12px;color:var(--accent-blue);font-weight:600;margin-bottom:6px;">Sr. Network Engineer</p>
+          <p style="font-size:12px;color:var(--text-muted);">CCDP | NSE 7 | 12 ปี</p>
+        </div>
+      </div>
+      <div class="team-card animate-on-scroll">
+        <div style="background:linear-gradient(135deg,#0d1b2a,#0a0f1e);aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:48px;">👩‍🔬</div>
+        <div style="padding:16px;">
+          <h4 style="font-weight:700;margin-bottom:4px;">ประภัสสร แสงทอง</h4>
+          <p style="font-size:12px;color:var(--accent-blue);font-weight:600;margin-bottom:6px;">Solutions Architect</p>
+          <p style="font-size:12px;color:var(--text-muted);">HPE Master ASE | 10 ปี</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section-pad" style="background:var(--bg-secondary);border-top:1px solid var(--border-color);">
+  <div class="container">
+    <div class="section-line"></div>
+    <h2 class="section-title" style="text-align:center;">การรับรองและพาร์ทเนอร์ชิป</h2>
+    <p class="section-subtitle" style="text-align:center;">ได้รับการรับรองจากแบรนด์ชั้นนำระดับโลก</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">Cisco Authorized Reseller</div><div style="font-size:11px;color:var(--text-muted);">Select Partner 2025</div></div></div>
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">HPE Authorized Reseller</div><div style="font-size:11px;color:var(--text-muted);">Gold Partner 2025</div></div></div>
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">Dell EMC Partner</div><div style="font-size:11px;color:var(--text-muted);">Titanium Partner 2025</div></div></div>
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">Fortinet Partner</div><div style="font-size:11px;color:var(--text-muted);">Authorized Reseller 2025</div></div></div>
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">Synology Partner</div><div style="font-size:11px;color:var(--text-muted);">Gold Partner 2025</div></div></div>
+      <div class="cert-badge"><span style="font-size:20px;">🥇</span><div><div style="color:var(--accent-blue);">APC by Schneider</div><div style="font-size:11px;color:var(--text-muted);">Authorized Partner 2025</div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="contact.html" class="btn btn-primary btn-lg">ติดต่อทีมผู้เชี่ยวชาญ →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:32px;">
+      <div><a href="index.html" style="font-size:16px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#39ff14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">THAIINFRATECH</a><p style="color:var(--text-secondary);font-size:13px;margin-top:12px;">ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB</p></div>
+      <div><h4 style="font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);">สินค้า</h4><div style="display:flex;flex-direction:column;gap:8px;"><a href="products.html?cat=server" style="color:var(--text-secondary);font-size:13px;">Server</a><a href="products.html?cat=switch" style="color:var(--text-secondary);font-size:13px;">Switch</a><a href="products.html?cat=firewall" style="color:var(--text-secondary);font-size:13px;">Firewall</a></div></div>
+      <div><h4 style="font-size:13px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;color:var(--text-primary);">ติดต่อ</h4><div style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary);"><div>📞 02-632-1234</div><div>✉️ info@thaiinfratech.com</div><div>🕐 จ–ศ 08:30–17:30</div></div></div>
+    </div>
+    <div style="border-top:1px solid var(--border-color);padding-top:20px;color:var(--text-muted);font-size:12px;">© 2025 Thaiinfratech. สงวนลิขสิทธิ์ | อ้างอิงสินค้าจาก tecnomicsystem.com</div>
+  </div>
+</footer>
+
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY_HERE" data-currency="thb"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wishlist.js"></script>
+<style>
+@media(max-width:900px){.desktop-nav{display:none!important;}#mobile-menu-toggle{display:flex!important;}}
+@media(max-width:768px){section > .container > div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;}.stat-number{font-size:1.8rem!important;}}
+</style>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!-- ============================================
+     Thaiinfratech — components.html
+     Copy-paste snippets: Navbar, Footer, Product Card
+     ============================================ -->
+
+<!-- ==================== NAVBAR ==================== -->
+<!--
+USAGE: Copy the <nav> block below into every page's <body> top.
+Replace "index.html", "products.html" etc. with correct paths if in subfolder.
+-->
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;">
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span>
+    </a>
+
+    <!-- Desktop Nav Links -->
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;flex:1;">
+      <a href="index.html"          class="nav-link">หน้าแรก</a>
+      <a href="products.html"       class="nav-link">สินค้าทั้งหมด</a>
+      <div style="position:relative;display:inline-block;" class="nav-dropdown-wrap">
+        <button class="nav-link" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;"
+          onclick="this.nextElementSibling.classList.toggle('hidden')">
+          หมวดหมู่
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="hidden" id="category-dropdown" style="position:absolute;top:calc(100%+6px);left:0;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:var(--radius-md);min-width:220px;z-index:200;padding:8px 0;box-shadow:0 8px 32px rgba(0,0,0,0.5);">
+          <a href="products.html?cat=server"   style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">🖥️ Server</a>
+          <a href="products.html?cat=switch"   style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">🔀 Network Switch</a>
+          <a href="products.html?cat=router"   style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">📡 Router</a>
+          <a href="products.html?cat=firewall" style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">🛡️ Firewall</a>
+          <a href="products.html?cat=ups"      style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">🔋 UPS</a>
+          <a href="products.html?cat=storage"  style="display:flex;align-items:center;gap:10px;padding:9px 16px;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.background='rgba(0,212,255,0.08)';this.style.color='var(--accent-blue)'" onmouseout="this.style.background='';this.style.color='var(--text-secondary)'">💾 Storage / NAS</a>
+        </div>
+      </div>
+      <a href="about.html"    class="nav-link">เกี่ยวกับเรา</a>
+      <a href="contact.html"  class="nav-link">ติดต่อ</a>
+    </div>
+
+    <!-- Right Icons -->
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+      <!-- Search -->
+      <button id="search-toggle" class="nav-icon-btn" title="ค้นหา" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <!-- Wishlist -->
+      <a href="wishlist.html" class="nav-icon-btn" title="Wishlist" aria-label="Wishlist">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span id="wishlist-count" class="badge-count" style="display:none;">0</span>
+      </a>
+      <!-- Cart -->
+      <button class="nav-icon-btn snipcart-checkout" title="ตะกร้าสินค้า" aria-label="Cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cart-count" class="badge-count" style="display:none;">0</span>
+      </button>
+      <!-- Mobile Hamburger -->
+      <button id="mobile-menu-toggle" class="nav-icon-btn" style="display:none;" title="Menu" aria-label="Menu">
+        <span id="hamburger-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Panel -->
+  <div id="search-panel" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;">
+    <div class="container">
+      <div style="position:relative;">
+        <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input id="search-input" class="input-dark" type="text" placeholder="ค้นหาสินค้า... เช่น HPE Server, Cisco Switch" style="padding-left:40px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;">
+    <div class="container" style="display:flex;flex-direction:column;gap:2px;">
+      <a href="index.html"          class="nav-link">หน้าแรก</a>
+      <a href="products.html"       class="nav-link">สินค้าทั้งหมด</a>
+      <a href="products.html?cat=server"   class="nav-link" style="padding-left:24px;font-size:13px;">↳ Server</a>
+      <a href="products.html?cat=switch"   class="nav-link" style="padding-left:24px;font-size:13px;">↳ Network Switch</a>
+      <a href="products.html?cat=router"   class="nav-link" style="padding-left:24px;font-size:13px;">↳ Router</a>
+      <a href="products.html?cat=firewall" class="nav-link" style="padding-left:24px;font-size:13px;">↳ Firewall</a>
+      <a href="products.html?cat=ups"      class="nav-link" style="padding-left:24px;font-size:13px;">↳ UPS</a>
+      <a href="products.html?cat=storage"  class="nav-link" style="padding-left:24px;font-size:13px;">↳ Storage / NAS</a>
+      <a href="about.html"   class="nav-link">เกี่ยวกับเรา</a>
+      <a href="contact.html" class="nav-link">ติดต่อ</a>
+    </div>
+  </div>
+</nav>
+<!-- ==================== END NAVBAR ==================== -->
+
+
+<!-- ==================== PRODUCT CARD TEMPLATE ==================== -->
+<!--
+USAGE: This is a JS template string used by renderProductCard(product) in products-data.js
+Do NOT paste this directly — it's rendered via JS.
+See: assets/js/products-data.js  →  renderProductCard()
+-->
+<script>
+function renderProductCard(p) {
+  const discount = p.originalPrice > p.price
+    ? Math.round((1 - p.price / p.originalPrice) * 100)
+    : 0;
+  const badgeMap = { hot: 'badge-hot', new: 'badge-new', sale: 'badge-sale' };
+  const badgeLabel = { hot: 'HOT', new: 'NEW', sale: `- ${discount}%` };
+  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+
+  return `
+  <div class="card product-card animate-on-scroll">
+    <div class="product-img-wrap">
+      ${p.badge ? `<span class="badge ${badgeMap[p.badge]}" style="position:absolute;top:10px;left:10px;z-index:2;">${badgeLabel[p.badge]}</span>` : ''}
+      ${!p.inStock ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.55);z-index:3;display:flex;align-items:center;justify-content:center;"><span class="badge badge-stock-out">สินค้าหมด</span></div>` : ''}
+      <img src="${p.image}" alt="${p.name}" loading="lazy">
+      <div class="product-actions">
+        <button class="product-action-btn" data-wishlist-id="${p.id}" title="เพิ่มลง Wishlist">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </button>
+        <button class="product-action-btn" onclick="addToCompare('${p.id}')" title="เพิ่มลง Compare">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </button>
+        <a href="product-detail.html?id=${p.id}" class="product-action-btn" title="ดูรายละเอียด">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="product-body">
+      <div class="product-brand">${p.brand}</div>
+      <a href="product-detail.html?id=${p.id}" style="text-decoration:none;">
+        <div class="product-name">${p.name}</div>
+      </a>
+      <div class="product-rating">
+        <span style="color:var(--warning);">${stars}</span>
+        <span>(${p.reviews})</span>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:12px;">
+        <span class="product-price">${formatPrice(p.price)}</span>
+        ${p.originalPrice > p.price ? `<span class="product-price-original">${formatPrice(p.originalPrice)}</span>` : ''}
+      </div>
+      ${p.inStock
+        ? `<button class="btn btn-primary" style="width:100%;justify-content:center;"
+              data-item-id="${p.id}"
+              data-item-name="${p.name}"
+              data-item-price="${p.price}"
+              data-item-url="product-detail.html?id=${p.id}"
+              data-item-description="${p.description || ''}"
+              data-item-image="${p.image}"
+              onclick="if(typeof Snipcart!=='undefined'){Snipcart.api.cart.items.add({id:'${p.id}',name:'${p.name.replace(/'/g,"\\'")}',price:${p.price},url:'product-detail.html?id=${p.id}',description:'',image:'${p.image}',quantity:1});showToast('เพิ่มลงตะกร้าแล้ว 🛒','success');}else{showToast('กำลังโหลด Cart...','info');}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              เพิ่มลงตะกร้า
+           </button>`
+        : `<button class="btn btn-ghost" style="width:100%;justify-content:center;" disabled>สินค้าหมด</button>`
+      }
+    </div>
+  </div>`;
+}
+</script>
+<!-- ==================== END PRODUCT CARD ==================== -->
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px;margin-bottom:40px;">
+      <!-- Brand -->
+      <div>
+        <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;margin-bottom:16px;">
+          <div style="width:32px;height:32px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <span style="font-size:16px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#39ff14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">THAIINFRATECH</span>
+        </a>
+        <p style="color:var(--text-secondary);font-size:13px;line-height:1.7;margin-bottom:16px;">
+          ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB<br>
+          จำหน่ายและให้บริการครบวงจร
+        </p>
+        <div style="display:flex;gap:10px;">
+          <a href="#" style="width:32px;height:32px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.borderColor='var(--accent-blue)';this.style.color='var(--accent-blue)'" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)'">f</a>
+          <a href="#" style="width:32px;height:32px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:14px;transition:var(--transition);" onmouseover="this.style.borderColor='var(--accent-blue)';this.style.color='var(--accent-blue)'" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)'">in</a>
+          <a href="#" style="width:32px;height:32px;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-secondary);font-size:12px;transition:var(--transition);" onmouseover="this.style.borderColor='var(--accent-blue)';this.style.color='var(--accent-blue)'" onmouseout="this.style.borderColor='var(--border-color)';this.style.color='var(--text-secondary)'">YT</a>
+        </div>
+      </div>
+
+      <!-- Products -->
+      <div>
+        <h4 style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;">สินค้า</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li><a href="products.html?cat=server"   style="color:var(--text-secondary);font-size:13px;transition:var(--transition);" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Server</a></li>
+          <li><a href="products.html?cat=switch"   style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Network Switch</a></li>
+          <li><a href="products.html?cat=router"   style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Router</a></li>
+          <li><a href="products.html?cat=firewall" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Firewall</a></li>
+          <li><a href="products.html?cat=ups"      style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">UPS</a></li>
+          <li><a href="products.html?cat=storage"  style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Storage / NAS</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;">บริษัท</h4>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+          <li><a href="about.html"   style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">เกี่ยวกับเรา</a></li>
+          <li><a href="contact.html" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">ติดต่อเรา</a></li>
+          <li><a href="wishlist.html" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">Wishlist</a></li>
+          <li><a href="#" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">นโยบายความเป็นส่วนตัว</a></li>
+          <li><a href="#" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">เงื่อนไขการใช้บริการ</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 style="font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px;">ติดต่อ</h4>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;">
+            <svg style="flex-shrink:0;margin-top:2px;color:var(--accent-blue);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span style="color:var(--text-secondary);font-size:13px;">89/1 ถนนรามคำแหง แขวงหัวหมาก เขตบางกะปิ กรุงเทพฯ 10240</span>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <svg style="flex-shrink:0;color:var(--accent-blue);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <a href="tel:026321234" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">02-632-1234</a>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <svg style="flex-shrink:0;color:var(--accent-blue);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@thaiinfratech.com" style="color:var(--text-secondary);font-size:13px;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-secondary)'">info@thaiinfratech.com</a>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <svg style="flex-shrink:0;color:var(--accent-green);" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span style="color:var(--text-secondary);font-size:13px;">จ–ศ 08:30–17:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div style="border-top:1px solid var(--border-color);padding-top:20px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;">
+      <p style="color:var(--text-muted);font-size:12px;">© 2025 Thaiinfratech. สงวนลิขสิทธิ์ทุกประการ | อ้างอิงสินค้าจาก tecnomicsystem.com</p>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="https://placehold.co/40x24/1e1e35/9ca3c0?text=VISA"       alt="Visa"       style="border-radius:3px;height:20px;">
+        <img src="https://placehold.co/40x24/1e1e35/9ca3c0?text=MC"         alt="Mastercard" style="border-radius:3px;height:20px;">
+        <img src="https://placehold.co/40x24/1e1e35/9ca3c0?text=PP"         alt="PayPal"     style="border-radius:3px;height:20px;">
+        <img src="https://placehold.co/40x24/1e1e35/9ca3c0?text=PromptPay"  alt="PromptPay"  style="border-radius:3px;height:20px;">
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ==================== END FOOTER ==================== -->
+
+<!-- Compare Bar (include once per page) -->
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+
+<!-- ==================== RESPONSIVE STYLES (append to style.css) ==================== -->
+<style>
+@media (max-width: 900px) {
+  .desktop-nav { display: none !important; }
+  #mobile-menu-toggle { display: flex !important; }
+}
+@media (max-width: 640px) {
+  .footer .container > div:first-child { grid-template-columns: 1fr 1fr; }
+}
+</style>

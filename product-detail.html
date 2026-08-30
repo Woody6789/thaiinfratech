@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">รายละเอียดสินค้า — Thaiinfratech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .gallery-thumb { width:72px;height:72px;object-fit:contain;padding:6px;background:var(--bg-surface);border:1.5px solid var(--border-color);border-radius:var(--radius-sm);cursor:pointer;transition:var(--transition); }
+    .gallery-thumb.active,.gallery-thumb:hover { border-color:var(--accent-blue); }
+    .tab-btn { padding:10px 20px;font-size:14px;font-weight:600;color:var(--text-secondary);background:none;border:none;cursor:pointer;border-bottom:2px solid transparent;transition:var(--transition); }
+    .tab-btn.active { color:var(--accent-blue);border-bottom-color:var(--accent-blue); }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    .qty-btn { width:36px;height:36px;background:var(--bg-surface);border:1.5px solid var(--border-color);border-radius:var(--radius-sm);cursor:pointer;color:var(--text-primary);font-size:18px;display:flex;align-items:center;justify-content:center;transition:var(--transition); }
+    .qty-btn:hover { border-color:var(--accent-blue);color:var(--accent-blue); }
+    .spec-row { display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--border-color);font-size:14px; }
+    .spec-row:last-child { border-bottom:none; }
+    .spec-label { width:160px;flex-shrink:0;color:var(--text-muted);font-size:13px; }
+    .spec-value { color:var(--text-primary); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;gap:20px;padding-top:12px;padding-bottom:12px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0;"><div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span></a>
+    <div class="desktop-nav" style="display:flex;align-items:center;gap:4px;flex:1;">
+      <a href="index.html" class="nav-link">หน้าแรก</a>
+      <a href="products.html" class="nav-link">สินค้าทั้งหมด</a>
+      <a href="about.html" class="nav-link">เกี่ยวกับเรา</a>
+      <a href="contact.html" class="nav-link">ติดต่อ</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button id="search-toggle" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
+      <a href="wishlist.html" class="nav-icon-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span id="wishlist-count" class="badge-count" style="display:none;">0</span></a>
+      <button class="nav-icon-btn snipcart-checkout"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span id="cart-count" class="badge-count" style="display:none;">0</span></button>
+      <button id="mobile-menu-toggle" class="nav-icon-btn" style="display:none;"><span id="hamburger-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></span></button>
+    </div>
+  </div>
+  <div id="search-panel" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container"><div style="position:relative;"><svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input id="search-input" class="input-dark" type="text" placeholder="ค้นหาสินค้า..." style="padding-left:40px;"></div></div></div>
+  <div id="mobile-menu" class="hidden" style="border-top:1px solid var(--border-color);padding:12px 0;"><div class="container" style="display:flex;flex-direction:column;gap:2px;"><a href="index.html" class="nav-link">หน้าแรก</a><a href="products.html" class="nav-link">สินค้าทั้งหมด</a></div></div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div style="background:var(--bg-secondary);border-bottom:1px solid var(--border-color);padding:14px 0;">
+  <div class="container"><div id="breadcrumb" style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;"></div></div>
+</div>
+
+<!-- PRODUCT DETAIL -->
+<div class="container" style="padding-top:40px;padding-bottom:60px;" id="product-detail-root">
+  <!-- Loading state -->
+  <div id="loading-state" style="text-align:center;padding:80px;">
+    <div style="width:40px;height:40px;border:3px solid var(--border-color);border-top-color:var(--accent-blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;"></div>
+    <p style="color:var(--text-muted);">กำลังโหลดสินค้า...</p>
+  </div>
+  <!-- Not found -->
+  <div id="not-found" class="hidden" style="text-align:center;padding:80px;">
+    <div style="font-size:48px;margin-bottom:16px;">😕</div>
+    <h2 style="margin-bottom:8px;">ไม่พบสินค้า</h2>
+    <p style="color:var(--text-secondary);margin-bottom:24px;">สินค้าที่คุณกำลังมองหาอาจถูกลบหรือไม่มีในระบบ</p>
+    <a href="products.html" class="btn btn-primary">← กลับไปดูสินค้าทั้งหมด</a>
+  </div>
+  <!-- Product content -->
+  <div id="product-content" class="hidden">
+    <!-- Upper: gallery + info -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:48px;">
+      <!-- Gallery -->
+      <div>
+        <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:12px;position:relative;">
+          <img id="main-image" src="" alt="" style="max-width:85%;max-height:85%;object-fit:contain;">
+          <div id="img-badge" style="position:absolute;top:12px;left:12px;"></div>
+        </div>
+        <div id="thumbnail-row" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+      <!-- Info -->
+      <div>
+        <div id="product-brand-badge" style="margin-bottom:8px;"></div>
+        <h1 id="product-name" style="font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:800;margin-bottom:12px;"></h1>
+        <!-- Rating -->
+        <div id="product-rating" style="display:flex;align-items:center;gap:8px;margin-bottom:16px;"></div>
+        <!-- Price -->
+        <div id="price-block" style="margin-bottom:20px;"></div>
+        <!-- Short specs -->
+        <div id="short-specs" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-md);padding:14px;margin-bottom:20px;"></div>
+        <!-- Availability -->
+        <div id="availability" style="margin-bottom:20px;"></div>
+        <!-- Qty + Add to Cart -->
+        <div id="actions" style="margin-bottom:20px;"></div>
+        <!-- Wishlist + Compare -->
+        <div style="display:flex;gap:8px;">
+          <button id="wishlist-btn" class="btn btn-ghost" style="flex:1;justify-content:center;" onclick="toggleWishlistDetail()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span id="wishlist-btn-text">เพิ่มลง Wishlist</span>
+          </button>
+          <button class="btn btn-ghost" style="flex:1;justify-content:center;" onclick="addToCompareDetail()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            เพิ่มลง Compare
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="border-bottom:1px solid var(--border-color);margin-bottom:28px;">
+      <button class="tab-btn active" onclick="switchTab('description',this)">รายละเอียด</button>
+      <button class="tab-btn" onclick="switchTab('specs',this)">สเปค</button>
+      <button class="tab-btn" onclick="switchTab('reviews',this)">รีวิว</button>
+    </div>
+    <div id="tab-description" class="tab-content active" style="color:var(--text-secondary);font-size:15px;line-height:1.8;margin-bottom:40px;"></div>
+    <div id="tab-specs" class="tab-content" style="margin-bottom:40px;">
+      <div id="specs-table" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);overflow:hidden;"></div>
+    </div>
+    <div id="tab-reviews" class="tab-content" style="margin-bottom:40px;">
+      <div style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:24px;text-align:center;">
+        <div style="font-size:48px;font-weight:900;color:var(--accent-blue);margin-bottom:4px;" id="review-avg"></div>
+        <div id="review-stars" style="font-size:24px;color:var(--warning);margin-bottom:8px;"></div>
+        <div style="color:var(--text-muted);font-size:14px;" id="review-count"></div>
+        <p style="color:var(--text-secondary);font-size:13px;margin-top:16px;">รีวิวจะถูกแสดงจากระบบรีวิวจริงเมื่อ integrate</p>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div>
+      <div class="section-line"></div>
+      <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:20px;">สินค้าที่เกี่ยวข้อง</h2>
+      <div class="products-grid" id="related-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER minimal -->
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--border-color);margin-bottom:20px;">
+      <a href="index.html" style="font-size:16px;font-weight:900;background:linear-gradient(135deg,#00d4ff,#39ff14);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">THAIINFRATECH</a>
+      <div style="display:flex;gap:16px;font-size:13px;"><a href="products.html" style="color:var(--text-secondary);">สินค้า</a><a href="about.html" style="color:var(--text-secondary);">เกี่ยวกับ</a><a href="contact.html" style="color:var(--text-secondary);">ติดต่อ</a></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:12px;">© 2025 Thaiinfratech. | อ้างอิงสินค้าจาก tecnomicsystem.com</p>
+  </div>
+</footer>
+
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY_HERE" data-currency="thb"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wishlist.js"></script>
+
+<script>
+let currentProduct = null;
+let qty = 1;
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function loadProduct() {
+  const id = new URLSearchParams(window.location.search).get('id');
+  if (!id) { showNotFound(); return; }
+  const p = getProductById(id);
+  if (!p) { showNotFound(); return; }
+  currentProduct = p;
+  renderProduct(p);
+}
+
+function showNotFound() {
+  document.getElementById('loading-state').classList.add('hidden');
+  document.getElementById('not-found').classList.remove('hidden');
+}
+
+function renderProduct(p) {
+  document.getElementById('loading-state').classList.add('hidden');
+  document.getElementById('product-content').classList.remove('hidden');
+  document.title = p.name + ' — Thaiinfratech';
+
+  // Breadcrumb
+  const cat = CATEGORIES.find(c=>c.id===p.category);
+  document.getElementById('breadcrumb').innerHTML = `
+    <a href="index.html" style="color:var(--text-muted);">หน้าแรก</a><span>›</span>
+    <a href="products.html" style="color:var(--text-muted);">สินค้า</a><span>›</span>
+    <a href="products.html?cat=${p.category}" style="color:var(--text-muted);">${cat?cat.name:p.category}</a><span>›</span>
+    <span style="color:var(--accent-blue);">${p.name}</span>`;
+
+  // Gallery (use main image + 3 angle placeholders)
+  const images = [
+    p.image,
+    p.image.replace('400x400','400x400').replace('text=', 'text=Front+'),
+    p.image.replace('400x400','400x400').replace('text=', 'text=Side+'),
+    p.image.replace('400x400','400x400').replace('text=', 'text=Back+'),
+  ];
+  document.getElementById('main-image').src = images[0];
+  document.getElementById('main-image').alt = p.name;
+  document.getElementById('thumbnail-row').innerHTML = images.map((src,i) =>
+    `<img src="${src}" class="gallery-thumb${i===0?' active':''}" onclick="changeImage(this,'${src}')" alt="มุมมอง ${i+1}">`
+  ).join('');
+
+  const badgeMap = { hot:'badge-hot', new:'badge-new', sale:'badge-sale' };
+  const badgeLabel = { hot:'HOT', new:'NEW', sale:'SALE' };
+  if (p.badge) document.getElementById('img-badge').innerHTML = `<span class="badge ${badgeMap[p.badge]}">${badgeLabel[p.badge]}</span>`;
+
+  // Brand
+  document.getElementById('product-brand-badge').innerHTML = `<span style="font-size:12px;font-weight:700;color:var(--accent-blue);text-transform:uppercase;letter-spacing:1px;">${p.brand}</span>`;
+  document.getElementById('product-name').textContent = p.name;
+
+  // Rating
+  const stars = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5 - Math.round(p.rating));
+  document.getElementById('product-rating').innerHTML = `
+    <span style="color:var(--warning);font-size:16px;">${stars}</span>
+    <span style="font-size:14px;font-weight:700;">${p.rating}</span>
+    <span style="color:var(--text-muted);font-size:13px;">(${p.reviews} รีวิว)</span>
+    <span style="color:var(--success);font-size:12px;background:rgba(34,197,94,0.1);padding:2px 8px;border-radius:999px;">${p.inStock?'● มีสินค้า':'○ สินค้าหมด'}</span>`;
+
+  // Price
+  const disc = p.originalPrice > p.price ? Math.round((1 - p.price/p.originalPrice)*100) : 0;
+  document.getElementById('price-block').innerHTML = `
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;">
+      <span style="font-size:2rem;font-weight:900;color:var(--accent-blue);">${formatPrice(p.price)}</span>
+      ${disc ? `<span style="font-size:16px;color:var(--text-muted);text-decoration:line-through;">${formatPrice(p.originalPrice)}</span><span class="badge badge-sale" style="font-size:13px;">ลด ${disc}%</span>` : ''}
+    </div>
+    <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">ราคารวม VAT 7% แล้ว</div>`;
+
+  // Short specs (top 4)
+  const specEntries = Object.entries(p.specs).slice(0,4);
+  document.getElementById('short-specs').innerHTML = `
+    <div style="font-size:12px;color:var(--accent-blue);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">สเปคหลัก</div>
+    ${specEntries.map(([k,v]) => `<div style="display:flex;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid var(--border-color);"><span style="color:var(--text-muted);width:100px;flex-shrink:0;">${k}</span><span style="color:var(--text-primary);font-weight:500;">${v}</span></div>`).join('')}`;
+
+  // Availability
+  document.getElementById('availability').innerHTML = p.inStock
+    ? `<div style="display:flex;align-items:center;gap:8px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:var(--radius-md);padding:10px 14px;font-size:13px;"><span style="width:8px;height:8px;background:#22c55e;border-radius:50%;"></span><span style="color:#22c55e;font-weight:600;">มีสินค้าพร้อมจัดส่ง</span><span style="color:var(--text-muted);">จัดส่งภายใน 3-7 วันทำการ</span></div>`
+    : `<div style="display:flex;align-items:center;gap:8px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:var(--radius-md);padding:10px 14px;font-size:13px;"><span style="width:8px;height:8px;background:#ef4444;border-radius:50%;"></span><span style="color:#ef4444;font-weight:600;">สินค้าหมด</span><span style="color:var(--text-muted);">สอบถามระยะเวลาเพิ่มเติม</span></div>`;
+
+  // Actions
+  if (p.inStock) {
+    document.getElementById('actions').innerHTML = `
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:0;background:var(--bg-surface);border:1.5px solid var(--border-color);border-radius:var(--radius-md);overflow:hidden;">
+          <button class="qty-btn" onclick="changeQty(-1)" style="border:none;border-radius:0;">−</button>
+          <input type="number" id="qty-input" value="1" min="1" style="width:50px;text-align:center;background:none;border:none;color:var(--text-primary);font-size:15px;font-weight:700;outline:none;" onchange="qty=parseInt(this.value)||1">
+          <button class="qty-btn" onclick="changeQty(1)" style="border:none;border-radius:0;">+</button>
+        </div>
+        <button id="add-cart-btn" class="btn btn-primary btn-lg" style="flex:1;" onclick="addToCartDetail()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          เพิ่มลงตะกร้า
+        </button>
+        <a href="contact.html" class="btn btn-outline btn-lg">ขอใบเสนอราคา</a>
+      </div>`;
+  } else {
+    document.getElementById('actions').innerHTML = `
+      <div style="display:flex;gap:12px;"><button class="btn btn-ghost btn-lg" style="flex:1;justify-content:center;" disabled>สินค้าหมด</button><a href="contact.html" class="btn btn-primary btn-lg">แจ้งเมื่อมีสินค้า</a></div>`;
+  }
+
+  // Wishlist btn state
+  if (isInWishlist(p.id)) {
+    document.getElementById('wishlist-btn').classList.add('active');
+    document.getElementById('wishlist-btn-text').textContent = 'อยู่ใน Wishlist แล้ว';
+  }
+
+  // Tabs
+  document.getElementById('tab-description').innerHTML = `<p>${p.description}</p>`;
+  document.getElementById('specs-table').innerHTML = Object.entries(p.specs).map(([k,v]) =>
+    `<div class="spec-row"><span class="spec-label">${k}</span><span class="spec-value">${v}</span></div>`
+  ).join('');
+  document.getElementById('review-avg').textContent = p.rating;
+  document.getElementById('review-stars').textContent = '★'.repeat(Math.round(p.rating)) + '☆'.repeat(5-Math.round(p.rating));
+  document.getElementById('review-count').textContent = `จากรีวิว ${p.reviews} รายการ`;
+
+  // Related
+  const related = PRODUCTS.filter(x => x.category === p.category && x.id !== p.id).slice(0,4);
+  document.getElementById('related-grid').innerHTML = related.map(renderProductCard).join('');
+  initWishlistBtns();
+}
+
+function changeImage(el, src) {
+  document.getElementById('main-image').src = src;
+  document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function changeQty(delta) {
+  qty = Math.max(1, qty + delta);
+  document.getElementById('qty-input').value = qty;
+}
+function addToCartDetail() {
+  if (!currentProduct) return;
+  try {
+    Snipcart.api.cart.items.add({ id:currentProduct.id, name:currentProduct.name, price:currentProduct.price, url:window.location.href, description:'', image:currentProduct.image, quantity:qty });
+    showToast(`เพิ่ม ${qty} ชิ้น ลงตะกร้าแล้ว 🛒`, 'success');
+  } catch(e) { showToast('กำลังโหลด Cart... ลองใหม่อีกครั้ง', 'info'); }
+}
+function toggleWishlistDetail() {
+  if (!currentProduct) return;
+  const added = toggleWishlist(currentProduct.id);
+  document.getElementById('wishlist-btn').classList.toggle('active', added);
+  document.getElementById('wishlist-btn-text').textContent = added ? 'อยู่ใน Wishlist แล้ว' : 'เพิ่มลง Wishlist';
+}
+function addToCompareDetail() {
+  if (currentProduct) addToCompare(currentProduct.id);
+}
+
+document.addEventListener('DOMContentLoaded', loadProduct);
+</script>
+
+<style>
+@keyframes spin { to { transform:rotate(360deg); } }
+@media (max-width:900px) { .desktop-nav{display:none!important;} #mobile-menu-toggle{display:flex!important;} }
+@media (max-width:768px) { #product-content > div:first-child { grid-template-columns:1fr!important; } }
+</style>
+</body>
+</html>

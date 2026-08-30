@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ชำระเงิน — Thaiinfratech</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+
+<nav class="navbar">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;text-decoration:none;"><div style="width:36px;height:36px;background:linear-gradient(135deg,#00d4ff,#39ff14);border-radius:8px;display:flex;align-items:center;justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><span class="text-gradient" style="font-size:18px;font-weight:900;">THAI<span style="color:var(--accent-green);">INFRA</span>TECH</span></a>
+    <div style="display:flex;align-items:center;gap:12px;font-size:13px;color:var(--text-muted);">
+      <span style="color:var(--accent-blue);">🔒 SSL Secured Checkout</span>
+    </div>
+  </div>
+</nav>
+
+<!-- Checkout wrapper -->
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:60px 20px;">
+  <div style="max-width:500px;width:100%;text-align:center;">
+    <div id="loading-checkout" style="padding:40px;">
+      <div style="width:52px;height:52px;border:4px solid var(--border-color);border-top-color:var(--accent-blue);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 20px;"></div>
+      <h2 style="font-size:1.4rem;margin-bottom:8px;">กำลังเปิดหน้าชำระเงิน...</h2>
+      <p style="color:var(--text-secondary);">กรุณารอสักครู่</p>
+    </div>
+    <div id="checkout-fallback" class="hidden" style="background:var(--bg-card);border:1px solid var(--border-color);border-radius:var(--radius-lg);padding:40px;">
+      <div style="font-size:40px;margin-bottom:16px;">🛒</div>
+      <h2 style="margin-bottom:8px;">พร้อมชำระเงิน</h2>
+      <p style="color:var(--text-secondary);margin-bottom:24px;">คลิกปุ่มด้านล่างเพื่อดำเนินการชำระเงิน</p>
+      <button class="btn btn-primary btn-lg snipcart-checkout" style="width:100%;justify-content:center;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ชำระเงิน
+      </button>
+      <a href="cart.html" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px;">← กลับตะกร้า</a>
+    </div>
+    <!-- Security badges -->
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:24px;font-size:12px;color:var(--text-muted);">
+      <span>🔒 SSL 256-bit</span>
+      <span>💳 PCI DSS</span>
+      <span>🛡️ Secure Payment</span>
+    </div>
+  </div>
+</div>
+
+<div id="compare-bar"></div>
+<div id="toast-container"></div>
+<div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY_HERE" data-currency="thb"></div>
+<script async src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/wishlist.js"></script>
+<script>
+document.addEventListener('snipcart.ready', () => {
+  setTimeout(() => {
+    try {
+      Snipcart.api.theme.cart.open();
+      document.getElementById('loading-checkout').classList.add('hidden');
+      document.getElementById('checkout-fallback').classList.remove('hidden');
+    } catch(e) {
+      document.getElementById('loading-checkout').classList.add('hidden');
+      document.getElementById('checkout-fallback').classList.remove('hidden');
+    }
+  }, 1200);
+});
+setTimeout(() => {
+  document.getElementById('loading-checkout').classList.add('hidden');
+  document.getElementById('checkout-fallback').classList.remove('hidden');
+}, 4000);
+</script>
+<style>@keyframes spin{to{transform:rotate(360deg);}}</style>
+</body>
+</html>
