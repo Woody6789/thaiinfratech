@@ -1,0 +1,24 @@
+{
+  "id": "RT002",
+  "name": "Ubiquiti EdgeRouter 12P",
+  "brand": "Ubiquiti",
+  "category": "router",
+  "subCategory": "SMB Router",
+  "price": 12500,
+  "originalPrice": 14000,
+  "image": "https://placehold.co/400x400/16162a/00d4ff?text=Ubiquiti+ER12P",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.5,
+  "reviews": 124,
+  "description": "High-performance Router สำหรับ SMB รองรับ 10 พอร์ต PoE+ และ 2 SFP พร้อม EdgeOS 2.0",
+  "specs": [
+    { "key": "Ports", "value": "10x GE RJ45 PoE+ + 2x SFP" },
+    { "key": "PoE Budget", "value": "150W" },
+    { "key": "Throughput", "value": "3.4 Mpps" },
+    { "key": "Routing", "value": "Static, OSPF, BGP, RIP" },
+    { "key": "VPN", "value": "IPSec, OpenVPN, L2TP" },
+    { "key": "Management", "value": "EdgeOS GUI / CLI" },
+    { "key": "Warranty", "value": "1 Year" }
+  ]
+}

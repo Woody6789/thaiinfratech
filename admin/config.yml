@@ -1,0 +1,128 @@
+backend:
+  name: git-gateway
+  branch: master
+
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+locale: "th"
+
+collections:
+
+  # ============================================================
+  # สินค้า
+  # ============================================================
+  - name: "products"
+    label: "สินค้า"
+    label_singular: "สินค้า"
+    folder: "_data/products"
+    create: true
+    delete: true
+    slug: "{{fields.id}}"
+    identifier_field: "name"
+    summary: "{{fields.brand}} — {{name}} ({{fields.price}} ฿)"
+    fields:
+      - { label: "รหัสสินค้า", name: "id", widget: "string", hint: "เช่น SRV001, SW003 — ห้ามซ้ำกัน" }
+      - { label: "ชื่อสินค้า", name: "name", widget: "string" }
+      - { label: "แบรนด์", name: "brand", widget: "select",
+          options: ["HPE","Dell EMC","Cisco","Fortinet","APC","Synology","Ubiquiti","Juniper","Aruba"] }
+      - { label: "หมวดหมู่", name: "category", widget: "select",
+          options: [
+            { label: "Server", value: "server" },
+            { label: "Network Switch", value: "switch" },
+            { label: "Router", value: "router" },
+            { label: "Firewall", value: "firewall" },
+            { label: "UPS", value: "ups" },
+            { label: "Storage / NAS", value: "storage" }
+          ]}
+      - { label: "หมวดหมู่ย่อย", name: "subCategory", widget: "string", required: false }
+      - { label: "ราคาขาย (฿)", name: "price", widget: "number", value_type: "int" }
+      - { label: "ราคาปกติ (฿)", name: "originalPrice", widget: "number", value_type: "int",
+          hint: "ใส่เท่ากับราคาขายถ้าไม่มีส่วนลด" }
+      - { label: "รูปสินค้า", name: "image", widget: "image", required: false,
+          hint: "อัปโหลดรูป หรือวาง URL จากภายนอก" }
+      - { label: "Badge", name: "badge", widget: "select", required: false,
+          options: [
+            { label: "ไม่มี", value: "" },
+            { label: "🔥 HOT", value: "hot" },
+            { label: "✨ NEW", value: "new" },
+            { label: "🏷️ SALE", value: "sale" }
+          ]}
+      - { label: "มีสินค้า", name: "inStock", widget: "boolean", default: true }
+      - { label: "Rating (0-5)", name: "rating", widget: "number", value_type: "float",
+          min: 0, max: 5, step: 0.1 }
+      - { label: "จำนวนรีวิว", name: "reviews", widget: "number", value_type: "int" }
+      - { label: "คำอธิบายสินค้า", name: "description", widget: "text" }
+      - label: "สเปค"
+        name: "specs"
+        widget: "list"
+        summary: "{{fields.key}}: {{fields.value}}"
+        fields:
+          - { label: "ชื่อสเปค", name: "key", widget: "string", hint: "เช่น CPU, RAM, Storage" }
+          - { label: "ค่า", name: "value", widget: "string" }
+
+  # ============================================================
+  # ตั้งค่าเว็บไซต์
+  # ============================================================
+  - name: "settings"
+    label: "ตั้งค่าเว็บไซต์"
+    files:
+
+      - label: "ข้อมูลทั่วไป"
+        name: "general"
+        file: "_data/settings/general.json"
+        fields:
+          - { label: "ชื่อเว็บไซต์", name: "siteName", widget: "string" }
+          - { label: "คำอธิบายเว็บไซต์", name: "siteDescription", widget: "text" }
+          - { label: "โทรศัพท์", name: "phone", widget: "string" }
+          - { label: "อีเมล", name: "email", widget: "string" }
+          - { label: "ที่อยู่", name: "address", widget: "text" }
+          - { label: "Line Official", name: "line", widget: "string" }
+          - { label: "เวลาทำการ (จ-ศ)", name: "hoursWeekday", widget: "string" }
+          - { label: "เวลาทำการ (เสาร์)", name: "hoursSaturday", widget: "string" }
+
+      - label: "หน้าแรก — Hero Section"
+        name: "hero"
+        file: "_data/settings/hero.json"
+        fields:
+          - { label: "หัวข้อหลัก บรรทัด 1", name: "headline1", widget: "string" }
+          - { label: "หัวข้อหลัก บรรทัด 2", name: "headline2", widget: "string" }
+          - { label: "คำอธิบาย", name: "description", widget: "text" }
+          - { label: "ปุ่มหลัก", name: "ctaPrimary", widget: "string" }
+          - { label: "ปุ่มรอง", name: "ctaSecondary", widget: "string" }
+          - { label: "สถิติ — สินค้า", name: "statProducts", widget: "string", default: "500+" }
+          - { label: "สถิติ — แบรนด์", name: "statBrands", widget: "string", default: "10+" }
+          - { label: "สถิติ — ลูกค้า", name: "statCustomers", widget: "string", default: "1,200+" }
+
+      - label: "โปรโมชัน Banner"
+        name: "promo"
+        file: "_data/settings/promo.json"
+        fields:
+          - { label: "แสดง Banner", name: "enabled", widget: "boolean", default: true }
+          - { label: "ข้อความโปรโมชัน", name: "text", widget: "string" }
+          - { label: "ข้อความเพิ่มเติม 1", name: "text2", widget: "string" }
+          - { label: "ข้อความเพิ่มเติม 2", name: "text3", widget: "string" }
+          - { label: "ปุ่ม CTA", name: "ctaLabel", widget: "string" }
+
+      - label: "หน้าติดต่อ"
+        name: "contact_page"
+        file: "_data/settings/contact.json"
+        fields:
+          - { label: "หัวข้อ", name: "title", widget: "string" }
+          - { label: "คำอธิบาย", name: "description", widget: "text" }
+          - { label: "HubSpot Portal ID", name: "hsPortalId", widget: "string", required: false }
+          - { label: "HubSpot Contact Form ID", name: "hsFormId", widget: "string", required: false }
+
+  # ============================================================
+  # แบรนด์
+  # ============================================================
+  - name: "brands"
+    label: "แบรนด์ที่จำหน่าย"
+    file: "_data/settings/brands.json"
+    fields:
+      - label: "รายชื่อแบรนด์"
+        name: "list"
+        widget: "list"
+        fields:
+          - { label: "ชื่อแบรนด์", name: "name", widget: "string" }
+          - { label: "แสดงบนหน้าแรก", name: "featured", widget: "boolean", default: true }

@@ -1,0 +1,24 @@
+{
+  "id": "SRV003",
+  "name": "HPE ProLiant ML350 Gen10 Tower Server",
+  "brand": "HPE",
+  "category": "server",
+  "subCategory": "Tower Server",
+  "price": 98000,
+  "originalPrice": 112000,
+  "image": "https://placehold.co/400x400/16162a/00d4ff?text=HPE+ML350",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.5,
+  "reviews": 31,
+  "description": "Tower Server ขนาดกะทัดรัด เหมาะสำหรับ SMB ที่ต้องการประสิทธิภาพสูงโดยไม่ต้องมี Data Center",
+  "specs": [
+    { "key": "CPU", "value": "Intel Xeon Silver 4214R (2.4GHz, 12C/24T)" },
+    { "key": "RAM", "value": "16GB DDR4-2933 ECC RDIMM" },
+    { "key": "Storage", "value": "1TB SATA HDD + 8x Bay" },
+    { "key": "Network", "value": "4x 1GbE Embedded" },
+    { "key": "Power", "value": "800W Platinum" },
+    { "key": "Form Factor", "value": "Tower (4U convertible)" },
+    { "key": "Warranty", "value": "3 Years NBD On-site" }
+  ]
+}

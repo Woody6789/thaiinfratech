@@ -1,0 +1,24 @@
+{
+  "id": "SW003",
+  "name": "Aruba 2930F 48G PoE+ 4SFP+",
+  "brand": "Aruba",
+  "category": "switch",
+  "subCategory": "Managed Switch",
+  "price": 62000,
+  "originalPrice": 62000,
+  "image": "https://placehold.co/400x400/16162a/39ff14?text=Aruba+2930F",
+  "badge": "new",
+  "inStock": false,
+  "rating": 4.7,
+  "reviews": 19,
+  "description": "Enterprise Access Layer Switch จาก Aruba (HPE) รองรับ Dynamic Segmentation และ AOS-S firmware",
+  "specs": [
+    { "key": "Ports", "value": "48x 1G RJ45 PoE+ + 4x 10G SFP+" },
+    { "key": "PoE Budget", "value": "370W total" },
+    { "key": "Throughput", "value": "104 Gbps" },
+    { "key": "Layer", "value": "Layer 3 Lite" },
+    { "key": "Management", "value": "Aruba Central / HPE IMC" },
+    { "key": "Mounting", "value": "1U Rack" },
+    { "key": "Warranty", "value": "Lifetime Limited" }
+  ]
+}

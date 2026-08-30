@@ -1,0 +1,24 @@
+{
+  "id": "SW002",
+  "name": "Ubiquiti UniFi Switch Enterprise 24 PoE",
+  "brand": "Ubiquiti",
+  "category": "switch",
+  "subCategory": "PoE Switch",
+  "price": 38500,
+  "originalPrice": 42000,
+  "image": "https://placehold.co/400x400/16162a/39ff14?text=UniFi+USW-E24",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.6,
+  "reviews": 87,
+  "description": "Managed PoE Switch สำหรับ SMB รองรับ 24 พอร์ต PoE++ พร้อม 2x 25G SFP28 Uplink จัดการผ่าน UniFi Controller",
+  "specs": [
+    { "key": "Ports", "value": "24x 2.5G RJ45 PoE++ + 2x 25G SFP28" },
+    { "key": "PoE Budget", "value": "400W total" },
+    { "key": "Throughput", "value": "110 Gbps" },
+    { "key": "Layer", "value": "Layer 2/3" },
+    { "key": "Management", "value": "UniFi Network Controller" },
+    { "key": "Mounting", "value": "1U Rack" },
+    { "key": "Warranty", "value": "1 Year" }
+  ]
+}

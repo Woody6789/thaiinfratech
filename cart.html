@@ -138,9 +138,11 @@
 <script src="assets/js/wishlist.js"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const hot = PRODUCTS.filter(p => p.badge === 'hot').slice(0, 4);
-  document.getElementById('cart-recommended').innerHTML = hot.map(renderProductCard).join('');
-  initWishlistBtns();
+  window.SITE_DATA_READY.then(() => {
+    const hot = PRODUCTS.filter(p => p.badge === 'hot').slice(0, 4);
+    document.getElementById('cart-recommended').innerHTML = hot.map(renderProductCard).join('');
+    initWishlistBtns();
+  });
 });
 </script>
 <style>

@@ -1,0 +1,24 @@
+{
+  "id": "SW001",
+  "name": "Cisco Catalyst 9300-48P PoE+ Switch",
+  "brand": "Cisco",
+  "category": "switch",
+  "subCategory": "Managed Switch",
+  "price": 145000,
+  "originalPrice": 158000,
+  "image": "https://placehold.co/400x400/16162a/39ff14?text=Cisco+C9300",
+  "badge": "hot",
+  "inStock": true,
+  "rating": 4.9,
+  "reviews": 42,
+  "description": "Stackable Access Layer Switch ระดับ Enterprise รองรับ 48 พอร์ต PoE+ 740W พร้อม 4x 1G/10G Uplink และ Cisco DNA Center",
+  "specs": [
+    { "key": "Ports", "value": "48x 1G RJ45 PoE+ + 4x 10G SFP+" },
+    { "key": "PoE Budget", "value": "740W total" },
+    { "key": "Throughput", "value": "176 Gbps" },
+    { "key": "MAC Table", "value": "32,000 entries" },
+    { "key": "VLAN", "value": "4094 VLANs" },
+    { "key": "Stacking", "value": "StackWise-320 (up to 8 units)" },
+    { "key": "Warranty", "value": "Lifetime Limited" }
+  ]
+}

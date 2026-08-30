@@ -1,0 +1,24 @@
+{
+  "id": "FW003",
+  "name": "Juniper SRX345 Services Gateway",
+  "brand": "Juniper",
+  "category": "firewall",
+  "subCategory": "UTM",
+  "price": 72000,
+  "originalPrice": 82000,
+  "image": "https://placehold.co/400x400/16162a/ff6b35?text=Juniper+SRX345",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.6,
+  "reviews": 15,
+  "description": "Consolidated Security Services Gateway รองรับ Firewall, IPS, Antivirus, Web Filtering และ VPN",
+  "specs": [
+    { "key": "Firewall Throughput", "value": "5 Gbps" },
+    { "key": "IPS Throughput", "value": "800 Mbps" },
+    { "key": "Interfaces", "value": "16x GE RJ45 + 4x GE SFP" },
+    { "key": "VPN", "value": "IPSec, SSL" },
+    { "key": "MPLS", "value": "Supported" },
+    { "key": "Management", "value": "Junos OS" },
+    { "key": "Warranty", "value": "1 Year" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "STR002",
+  "name": "Synology DiskStation DS923+ NAS",
+  "brand": "Synology",
+  "category": "storage",
+  "subCategory": "NAS",
+  "price": 28500,
+  "originalPrice": 32000,
+  "image": "https://placehold.co/400x400/16162a/7c3aed?text=Synology+DS923",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.7,
+  "reviews": 95,
+  "description": "NAS 4-bay สำหรับ SMB และ Home Office รองรับ RAID 0/1/5/6/10 พร้อม 2x M.2 NVMe SSD Cache",
+  "specs": [
+    { "key": "Drive Bays", "value": "4x 3.5\"/2.5\" SATA + 2x M.2 NVMe" },
+    { "key": "CPU", "value": "AMD Ryzen R1600 (2.6GHz, 2C/4T)" },
+    { "key": "RAM", "value": "4GB DDR4 ECC (ขยายได้ 32GB)" },
+    { "key": "Network", "value": "2x GbE + 1x PCIe slot" },
+    { "key": "Max Capacity", "value": "72TB raw" },
+    { "key": "OS", "value": "Synology DSM 7" },
+    { "key": "Warranty", "value": "3 Years" }
+  ]
+}

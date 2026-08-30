@@ -1,0 +1,24 @@
+{
+  "id": "UPS002",
+  "name": "APC Smart-UPS 1500VA Line Interactive",
+  "brand": "APC",
+  "category": "ups",
+  "subCategory": "Line Interactive",
+  "price": 18500,
+  "originalPrice": 21000,
+  "image": "https://placehold.co/400x400/16162a/f59e0b?text=APC+SMT1500",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.6,
+  "reviews": 142,
+  "description": "UPS Line Interactive สำหรับ SMB รองรับอุปกรณ์สำนักงานและ Network Equipment",
+  "specs": [
+    { "key": "VA/W", "value": "1500VA / 1000W" },
+    { "key": "Type", "value": "Line Interactive" },
+    { "key": "Input Voltage", "value": "160-286VAC" },
+    { "key": "Battery Backup", "value": "~30 min @ half load" },
+    { "key": "Output", "value": "8x IEC C13" },
+    { "key": "Communication", "value": "USB, RS-232" },
+    { "key": "Warranty", "value": "2 Years" }
+  ]
+}

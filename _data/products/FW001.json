@@ -1,0 +1,24 @@
+{
+  "id": "FW001",
+  "name": "Fortinet FortiGate 100F NGFW",
+  "brand": "Fortinet",
+  "category": "firewall",
+  "subCategory": "NGFW",
+  "price": 118000,
+  "originalPrice": 135000,
+  "image": "https://placehold.co/400x400/16162a/ff6b35?text=FortiGate+100F",
+  "badge": "hot",
+  "inStock": true,
+  "rating": 4.9,
+  "reviews": 56,
+  "description": "Next-Generation Firewall ระดับ Enterprise รองรับ IPS, Anti-Virus, Web Filter, Application Control และ SSL Inspection",
+  "specs": [
+    { "key": "Firewall Throughput", "value": "20 Gbps" },
+    { "key": "IPS Throughput", "value": "5 Gbps" },
+    { "key": "NGFW Throughput", "value": "3 Gbps" },
+    { "key": "Interfaces", "value": "22x GE RJ45 + 4x GE SFP" },
+    { "key": "SSL-VPN", "value": "500 users" },
+    { "key": "IPSec VPN", "value": "5,000 tunnels" },
+    { "key": "Warranty", "value": "1 Year FortiCare" }
+  ]
+}

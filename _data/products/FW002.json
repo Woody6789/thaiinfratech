@@ -1,0 +1,24 @@
+{
+  "id": "FW002",
+  "name": "Cisco Firepower 1140 NGFW",
+  "brand": "Cisco",
+  "category": "firewall",
+  "subCategory": "NGFW",
+  "price": 95000,
+  "originalPrice": 95000,
+  "image": "https://placehold.co/400x400/16162a/ff6b35?text=Cisco+FP1140",
+  "badge": "new",
+  "inStock": true,
+  "rating": 4.7,
+  "reviews": 28,
+  "description": "NGFW ระดับ Midmarket จาก Cisco รองรับ Threat Intelligence, Malware Protection และ Application Visibility",
+  "specs": [
+    { "key": "Firewall Throughput", "value": "2.2 Gbps" },
+    { "key": "IPS Throughput", "value": "1.9 Gbps" },
+    { "key": "TLS Throughput", "value": "1.5 Gbps" },
+    { "key": "Interfaces", "value": "8x 1G RJ45 + 4x 1G SFP" },
+    { "key": "HA", "value": "Active/Standby" },
+    { "key": "Management", "value": "FMC / FDM" },
+    { "key": "Warranty", "value": "1 Year SmartNet" }
+  ]
+}

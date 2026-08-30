@@ -1,0 +1,12 @@
+{
+  "list": [
+    { "name": "Cisco", "featured": true },
+    { "name": "HPE", "featured": true },
+    { "name": "Dell EMC", "featured": true },
+    { "name": "Fortinet", "featured": true },
+    { "name": "APC", "featured": true },
+    { "name": "Synology", "featured": true },
+    { "name": "Ubiquiti", "featured": true },
+    { "name": "Juniper", "featured": true }
+  ]
+}

@@ -374,8 +374,10 @@ document.getElementById('compare-modal-overlay').addEventListener('click', funct
 
 // ---- Init ----
 document.addEventListener('DOMContentLoaded', () => {
-  renderWishlistPage();
-  renderComparePage();
+  window.SITE_DATA_READY.then(() => {
+    renderWishlistPage();
+    renderComparePage();
+  });
 });
 </script>
 

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Thaiinfratech — IT Infrastructure Solutions</title>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   <meta name="description" content="ผู้นำด้าน IT Infrastructure ระดับ Enterprise/SMB จำหน่าย Server, Switch, Firewall, UPS, Storage แบรนด์ชั้นนำ">
 
   <!-- Tailwind CSS CDN -->
@@ -469,7 +470,6 @@
 <script src="assets/js/wishlist.js"></script>
 
 <script>
-// ---- Render Categories ----
 const catIcons = {
   server:   { emoji: '🖥️', color: '#00d4ff' },
   switch:   { emoji: '🔀', color: '#39ff14' },
@@ -479,27 +479,32 @@ const catIcons = {
   storage:  { emoji: '💾', color: '#7c3aed' }
 };
 
-document.getElementById('categories-grid').innerHTML = CATEGORIES.map(cat => `
-  <a href="products.html?cat=${cat.id}" class="cat-card" style="--cat-color:${catIcons[cat.id].color};">
-    <div class="cat-icon" style="background:${catIcons[cat.id].color}20;border:1px solid ${catIcons[cat.id].color}40;">
-      <span>${catIcons[cat.id].emoji}</span>
-    </div>
-    <div style="font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:4px;">${cat.name}</div>
-    <div style="font-size:12px;color:var(--text-muted);">${cat.count} รายการ</div>
-  </a>`).join('');
+// รอ CMS data โหลดเสร็จก่อน render
+window.SITE_DATA_READY.then(() => {
+  // ---- Render Categories ----
+  document.getElementById('categories-grid').innerHTML = CATEGORIES.map(cat => `
+    <a href="products.html?cat=${cat.id}" class="cat-card" style="--cat-color:${catIcons[cat.id].color};">
+      <div class="cat-icon" style="background:${catIcons[cat.id].color}20;border:1px solid ${catIcons[cat.id].color}40;">
+        <span>${catIcons[cat.id].emoji}</span>
+      </div>
+      <div style="font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:4px;">${cat.name}</div>
+      <div style="font-size:12px;color:var(--text-muted);">${cat.count} รายการ</div>
+    </a>`).join('');
 
-// ---- Render Featured Products ----
-const featured = PRODUCTS.filter(p => p.badge === 'hot' || p.badge === 'new');
-document.getElementById('featured-products-grid').innerHTML = featured.map(renderProductCard).join('');
-initWishlistBtns();
+  // ---- Render Featured Products ----
+  const featured = PRODUCTS.filter(p => p.badge === 'hot' || p.badge === 'new');
+  document.getElementById('featured-products-grid').innerHTML = featured.map(renderProductCard).join('');
+  initWishlistBtns();
 
-// ---- Rack Display Animation ----
+}); // end SITE_DATA_READY
+
+// ---- Rack Display Animation (ไม่รอ CMS) ----
 const rackItems = [
-  { label: 'HPE DL380 Gen10',     status: 'online', cpu: 34, unit: '1U' },
-  { label: 'Dell PowerEdge R750', status: 'online', cpu: 67, unit: '2U' },
-  { label: 'Cisco C9300-48P',     status: 'online', cpu: 12, unit: '1U' },
-  { label: 'FortiGate 100F',      status: 'online', cpu: 8,  unit: '1U' },
-  { label: 'APC UPS 3000VA',      status: 'standby', cpu: 2, unit: '2U' },
+  { label: 'HPE DL380 Gen10',     status: 'online',  cpu: 34, unit: '1U' },
+  { label: 'Dell PowerEdge R750', status: 'online',  cpu: 67, unit: '2U' },
+  { label: 'Cisco C9300-48P',     status: 'online',  cpu: 12, unit: '1U' },
+  { label: 'FortiGate 100F',      status: 'online',  cpu: 8,  unit: '1U' },
+  { label: 'APC UPS 3000VA',      status: 'standby', cpu: 2,  unit: '2U' },
 ];
 document.getElementById('rack-display').innerHTML = rackItems.map(item => `
   <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:6px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:12px;">
@@ -511,14 +516,21 @@ document.getElementById('rack-display').innerHTML = rackItems.map(item => `
     </div>
     <span style="color:var(--text-muted);font-size:10px;width:28px;text-align:right;">${item.cpu}%</span>
   </div>`).join('');
-
-// ---- Threat counter animation ----
 let tc = 2847;
 setInterval(() => {
   tc += Math.floor(Math.random() * 3);
   const el = document.getElementById('threat-count');
   if (el) el.textContent = tc.toLocaleString();
 }, 3000);
+
+// ---- Netlify Identity redirect ----
+if (window.netlifyIdentity) {
+  window.netlifyIdentity.on('init', user => {
+    if (!user) {
+      window.netlifyIdentity.on('login', () => { document.location.href = '/admin/'; });
+    }
+  });
+}
 
 // Close dropdown on outside click
 document.addEventListener('click', e => {

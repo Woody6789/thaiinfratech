@@ -358,8 +358,11 @@ if (searchInput) {
   });
 }
 
-buildFilterUI();
-applyFilters();
+// รอ CMS data โหลดเสร็จก่อน init filters
+window.SITE_DATA_READY.then(() => {
+  buildFilterUI();
+  applyFilters();
+});
 </script>
 
 <style>

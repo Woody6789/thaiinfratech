@@ -1,0 +1,24 @@
+{
+  "id": "RT001",
+  "name": "Cisco ISR 4331 Enterprise Router",
+  "brand": "Cisco",
+  "category": "router",
+  "subCategory": "Enterprise Router",
+  "price": 87500,
+  "originalPrice": 98000,
+  "image": "https://placehold.co/400x400/16162a/00d4ff?text=Cisco+ISR4331",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.8,
+  "reviews": 33,
+  "description": "Integrated Services Router ระดับ Enterprise รองรับ SD-WAN, MPLS, VPN, QoS และ Application Visibility",
+  "specs": [
+    { "key": "WAN Ports", "value": "2x GE WAN" },
+    { "key": "LAN Ports", "value": "1x GE LAN" },
+    { "key": "Throughput", "value": "100-300 Mbps" },
+    { "key": "VPN", "value": "IPSec, SSL, DMVPN" },
+    { "key": "Modules", "value": "3x NIM slots, 1x ISM slot" },
+    { "key": "IOS", "value": "Cisco IOS XE" },
+    { "key": "Warranty", "value": "1 Year SMARTnet" }
+  ]
+}

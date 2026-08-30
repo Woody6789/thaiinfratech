@@ -1,0 +1,24 @@
+{
+  "id": "SRV001",
+  "name": "HPE ProLiant DL380 Gen10 Plus",
+  "brand": "HPE",
+  "category": "server",
+  "subCategory": "Rack Server",
+  "price": 189000,
+  "originalPrice": 215000,
+  "image": "https://placehold.co/400x400/16162a/00d4ff?text=HPE+DL380",
+  "badge": "hot",
+  "inStock": true,
+  "rating": 4.8,
+  "reviews": 24,
+  "description": "เซิร์ฟเวอร์ระดับ Enterprise 2U Rack ประสิทธิภาพสูง รองรับ Intel Xeon Scalable Gen3, หน่วยความจำสูงสุด 8TB DDR4, ความน่าเชื่อถือสูงสำหรับ Workload สำคัญ",
+  "specs": [
+    { "key": "CPU", "value": "Intel Xeon Silver 4310 (2.1GHz, 12C/24T)" },
+    { "key": "RAM", "value": "32GB DDR4-3200 ECC (ขยายได้สูงสุด 8TB)" },
+    { "key": "Storage", "value": "480GB SAS SSD + 4x Hot-swap Bay" },
+    { "key": "Network", "value": "4x 1GbE + 2x 10GbE FlexibleLOM" },
+    { "key": "Power", "value": "800W Platinum Hot-plug Redundant" },
+    { "key": "Form Factor", "value": "2U Rack" },
+    { "key": "Warranty", "value": "3 Years NBD On-site" }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "UPS001",
+  "name": "APC Smart-UPS 3000VA Online",
+  "brand": "APC",
+  "category": "ups",
+  "subCategory": "Online Double Conversion",
+  "price": 45000,
+  "originalPrice": 52000,
+  "image": "https://placehold.co/400x400/16162a/f59e0b?text=APC+SUA3000",
+  "badge": "sale",
+  "inStock": true,
+  "rating": 4.7,
+  "reviews": 67,
+  "description": "UPS ระบบ Online Double Conversion 3000VA/2700W สำหรับป้องกันอุปกรณ์ Server และ Network จากไฟกระชาก",
+  "specs": [
+    { "key": "VA/W", "value": "3000VA / 2700W" },
+    { "key": "Type", "value": "Online Double Conversion" },
+    { "key": "Input Voltage", "value": "200-240VAC" },
+    { "key": "Battery Backup", "value": "~10 min @ full load" },
+    { "key": "Output", "value": "6x IEC C13 + 2x IEC C19" },
+    { "key": "Communication", "value": "USB, RS-232, SNMP" },
+    { "key": "Warranty", "value": "2 Years" }
+  ]
+}

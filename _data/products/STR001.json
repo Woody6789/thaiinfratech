@@ -1,0 +1,24 @@
+{
+  "id": "STR001",
+  "name": "Synology RackStation RS4021xs+ NAS",
+  "brand": "Synology",
+  "category": "storage",
+  "subCategory": "NAS",
+  "price": 165000,
+  "originalPrice": 180000,
+  "image": "https://placehold.co/400x400/16162a/7c3aed?text=Synology+RS4021",
+  "badge": "hot",
+  "inStock": true,
+  "rating": 4.9,
+  "reviews": 38,
+  "description": "High-performance NAS ระดับ Enterprise 12-bay พร้อม CPU Intel Xeon D-1541 รองรับ SSD Cache, NVMe, และ iSCSI",
+  "specs": [
+    { "key": "Drive Bays", "value": "12x 3.5\"/2.5\" SATA + 2x M.2 NVMe" },
+    { "key": "CPU", "value": "Intel Xeon D-1541 (2.1GHz, 8C/16T)" },
+    { "key": "RAM", "value": "16GB DDR4 ECC (ขยายได้ 64GB)" },
+    { "key": "Network", "value": "4x 1GbE + 2x 10GbE SFP+" },
+    { "key": "Max Capacity", "value": "216TB raw" },
+    { "key": "OS", "value": "Synology DSM 7" },
+    { "key": "Warranty", "value": "5 Years" }
+  ]
+}

@@ -170,10 +170,11 @@ function createConfetti() {
 }
 createConfetti();
 
-// Recommendations
-const recs = PRODUCTS.filter(p => p.badge === 'hot' || p.badge === 'new').slice(0, 4);
-document.getElementById('thankyou-recs').innerHTML = recs.map(renderProductCard).join('');
-initWishlistBtns();
+window.SITE_DATA_READY.then(() => {
+  const recs = PRODUCTS.filter(p => p.badge === 'hot' || p.badge === 'new').slice(0, 4);
+  document.getElementById('thankyou-recs').innerHTML = recs.map(renderProductCard).join('');
+  initWishlistBtns();
+});
 </script>
 </body>
 </html>

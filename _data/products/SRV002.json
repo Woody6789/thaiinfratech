@@ -1,0 +1,24 @@
+{
+  "id": "SRV002",
+  "name": "Dell PowerEdge R750 Rack Server",
+  "brand": "Dell EMC",
+  "category": "server",
+  "subCategory": "Rack Server",
+  "price": 225000,
+  "originalPrice": 225000,
+  "image": "https://placehold.co/400x400/16162a/00d4ff?text=Dell+R750",
+  "badge": "new",
+  "inStock": true,
+  "rating": 4.7,
+  "reviews": 18,
+  "description": "Rack Server 2U รุ่นล่าสุดจาก Dell EMC รองรับ Intel Xeon Scalable 3rd Gen พร้อม PCIe Gen4 และ iDRAC9 management",
+  "specs": [
+    { "key": "CPU", "value": "Intel Xeon Gold 5318Y (2.1GHz, 24C/48T)" },
+    { "key": "RAM", "value": "64GB DDR4-3200 ECC RDIMM" },
+    { "key": "Storage", "value": "2x 960GB SATA SSD RAID 1" },
+    { "key": "Network", "value": "2x 10GbE + 2x 1GbE OCP 3.0" },
+    { "key": "Power", "value": "1100W Titanium Redundant" },
+    { "key": "Form Factor", "value": "2U Rack" },
+    { "key": "Warranty", "value": "3 Years ProSupport" }
+  ]
+}

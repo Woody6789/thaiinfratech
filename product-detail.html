@@ -305,7 +305,9 @@ function addToCompareDetail() {
   if (currentProduct) addToCompare(currentProduct.id);
 }
 
-document.addEventListener('DOMContentLoaded', loadProduct);
+document.addEventListener('DOMContentLoaded', () => {
+  window.SITE_DATA_READY.then(loadProduct);
+});
 </script>
 
 <style>

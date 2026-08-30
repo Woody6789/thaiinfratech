@@ -1,0 +1,24 @@
+{
+  "id": "STR003",
+  "name": "Dell EMC PowerStore 500T All-Flash",
+  "brand": "Dell EMC",
+  "category": "storage",
+  "subCategory": "SAN",
+  "price": 485000,
+  "originalPrice": 520000,
+  "image": "https://placehold.co/400x400/16162a/7c3aed?text=Dell+PS500T",
+  "badge": "new",
+  "inStock": false,
+  "rating": 4.8,
+  "reviews": 12,
+  "description": "All-Flash Storage Array ระดับ Enterprise รองรับ NVMe, iSCSI, Fibre Channel พร้อม Machine Learning optimization",
+  "specs": [
+    { "key": "Raw Capacity", "value": "34.56TB (ขยายได้ถึง 4PB)" },
+    { "key": "Protocol", "value": "FC, iSCSI, NFS, SMB" },
+    { "key": "Performance", "value": "1.5M+ IOPS" },
+    { "key": "Latency", "value": "<0.5ms" },
+    { "key": "Replication", "value": "Native async/sync" },
+    { "key": "Interface", "value": "4x 25GbE / 4x 32Gb FC" },
+    { "key": "Warranty", "value": "3 Years ProSupport" }
+  ]
+}
