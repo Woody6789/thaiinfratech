@@ -140,10 +140,26 @@ document.addEventListener('DOMContentLoaded', () => {
   const hot = PRODUCTS.filter(p => p.badge === 'hot').slice(0, 4);
   document.getElementById('cart-recommended').innerHTML = hot.map(renderProductCard).join('');
   initWishlistBtns();
-  // Auto-open Snipcart cart overlay
+
+  // เปิด Snipcart cart เมื่อพร้อม — มี timeout fallback ถ้าโหลดไม่สำเร็จ
+  let cartOpened = false;
   document.addEventListener('snipcart.ready', () => {
-    Snipcart.api.theme.cart.open();
+    cartOpened = true;
+    try { Snipcart.api.theme.cart.open(); } catch(e) {}
   });
+  // ถ้า Snipcart ไม่ตอบสนองใน 4 วินาที → ซ่อน spinner แสดง fallback
+  setTimeout(() => {
+    if (!cartOpened) {
+      document.getElementById('cart-items-placeholder').innerHTML = `
+        <div style="text-align:center;padding:40px;">
+          <div style="font-size:40px;margin-bottom:12px;">🛒</div>
+          <p style="color:var(--text-secondary);margin-bottom:16px;">
+            คลิกปุ่มด้านล่างเพื่อดูสินค้าในตะกร้า
+          </p>
+          <button class="btn btn-primary snipcart-checkout">เปิดตะกร้าสินค้า</button>
+        </div>`;
+    }
+  }, 4000);
 });
 </script>
 <style>
